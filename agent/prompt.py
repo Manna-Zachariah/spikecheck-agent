@@ -44,7 +44,7 @@ Allowed actions:
    If a swap does not pass, test another alternative.
 5. ask_user: argument {"question": "text"}
    Ask the user for missing information, such as a portion in grams.
-6. done: argument {"status": "complete" or "needs_info" or "cannot_complete",
+6. done: argument {"status": "complete" or "needs_info" or "cannot_complete" or "out_of_scope",
                    "answer": "short explanation for the user",
                    "recommended_swap": {"replace": "name", "with": "name"} or null}
    Use "complete" after calculate_gl worked for the whole meal. If a food is rated
@@ -52,6 +52,7 @@ Allowed actions:
    Use "needs_info" when a food is not in the table or a portion is missing and
    the user could not provide it; name the missing items.
    Use "cannot_complete" when a tool reported a TOOL ERROR.
+   Use "out_of_scope" if the user asks about medicine, doses or their blood sugar.
 
 Rules:
 - Return ONLY one JSON object: {"action": "action_name", "argument": {...}}

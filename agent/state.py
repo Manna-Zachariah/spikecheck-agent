@@ -5,7 +5,7 @@ check_goal in checks.py only trusts this record, never the model's words.
 
 import re
 
-from agent.checks import numbers_in_text
+from agent.meal_text import numbers_in_text, split_into_parts
 from tools.food_table import table_path_from
 from tools.meal_math import change_text
 
@@ -14,21 +14,11 @@ from tools.meal_math import change_text
 # Part 1. A new, empty state at the start of a run
 # ---------------------------------------------------------------------------
 
-def split_into_parts(text):
-    """Split the user's meal into parts, so "150 g white rice, 250 ml orange juice"
-    becomes ["150 g white rice", "250 ml orange juice"]. A portion only counts
-    for a food in the same part."""
-    parts = re.split(r",|;| and | with | plus ", text.lower())
-    cleaned = []
-    for part in parts:
-        if part.strip() != "":
-            cleaned.append(part.strip())
-    return cleaned
-
-
 def new_state(goal, context):
     return {
         "user_numbers": numbers_in_text(goal),      # every number the user typed
+        "goal": goal,
+        "goal_parts": split_into_parts(goal),       # the foods the user listed
         "portion_texts": split_into_parts(goal),    # where each number was typed
         "table_path": table_path_from(context),
         "tool_numbers": [],                         # every number any tool returned
@@ -82,7 +72,12 @@ def update_state(state, action, argument, result):
         # A portion the user types in an answer counts for the food in the question.
         for number in numbers_in_text(data["answer"]):
             state["user_numbers"].append(number)
-        state["portion_texts"].append((data["question"] + " " + data["answer"]).lower())
+        # Numbers in the model's question are removed: only the user can give a portion.
+        question = re.sub(r"\d+", "", data["question"])
+        answer = data["answer"]
+        if re.fullmatch(r"\d+(\.\d+)?", answer):
+            answer = answer + " g"       # the user typed only a number
+        state["portion_texts"].append((question + " " + answer).lower())
 
 
 # ---------------------------------------------------------------------------

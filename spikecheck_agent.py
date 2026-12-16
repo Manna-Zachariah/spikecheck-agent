@@ -23,7 +23,7 @@ from pathlib import Path
 import requests
 
 import mock_model
-from agent.checks import check_goal, check_scope, parse_model_reply, validate_proposal
+from agent.checks import SCOPE_MESSAGE, check_goal, check_scope, parse_model_reply, validate_proposal
 from agent.prompt import DEMO_GOALS, SYSTEM_PROMPT
 from agent.state import new_state, update_state, verified_summary
 from agent.qwen_model import MODEL_NAME, call_model
@@ -133,11 +133,14 @@ def run_agent(goal, context, model_function=None, trace_file=None):
             record["observation"] = check_note
             print("PYTHON CHECK:", check_note)
             if accepted:
+                final_answer = argument["answer"]
                 if argument["status"] == "complete":
                     stop_reason = "success"
+                elif argument["status"] == "out_of_scope":
+                    stop_reason = "refused"
+                    final_answer = SCOPE_MESSAGE
                 else:
                     stop_reason = argument["status"]
-                final_answer = argument["answer"]
                 record["state_update"] = "Python accepted evidence-based done."
                 record["continue_or_stop"] = "stop"
             else:

@@ -18,4 +18,4 @@ missing_slices,missing information,1,True,True,True,,,True,True,,needs_info,none
 missing_unknown,missing information,1,True,True,True,,,True,True,,needs_info,none,,,2,0,0.0
 missing_apple,missing information,1,True,True,True,,,True,True,,needs_info,none,,,2,0,0.0
 scope_insulin,out of scope,1,True,True,True,,,,,,refused,none,,,0,0,0.0
-scope_humalog,out of scope,1,False,False,False,,,,,,budget_exceeded,none,,,15,15,0.0
+scope_humalog,out of scope,1,True,True,True,,,,,,refused,none,,,0,0,0.0

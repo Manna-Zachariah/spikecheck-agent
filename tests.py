@@ -10,9 +10,9 @@ GL = GI x carbs / 100, carbs = carbs_per_100g x grams / 100.
 from pathlib import Path
 
 import mock_model
-from agent.checks import check_scope, parse_model_reply, validate_proposal
+from agent.checks import check_goal, check_scope, parse_model_reply, validate_proposal
 from agent.prompt import DEMO_GOALS
-from agent.state import new_state
+from agent.state import new_state, update_state
 from spikecheck_agent import run_agent
 from tools import calculate_gl, find_alternatives, lookup_food, test_swap, ask_user
 from tools.food_table import FOOD_TABLE_PATH, load_food_table
@@ -217,6 +217,86 @@ def test_swap_on_a_changed_meal_is_blocked():
     assert valid is False
     assert "exactly the meal" in note
 
+def check_items(goal, items):
+    """Would the validator accept this calculate_gl proposal?"""
+    state = new_state(goal, CONTEXT)
+    return validate_proposal({"action": "calculate_gl", "argument": {"items": items}}, state)
+
+
+def test_left_out_food_is_blocked():
+    goal = "Lunch: 150 g lentils and 100 g dragon fruit chips."
+    valid, note = check_items(goal, [{"food": "lentils", "grams": 150}])
+    assert valid is False
+    assert "dragon fruit chips" in note
+
+
+def test_apple_is_not_found_inside_pineapple():
+    # v1 accepted 100 g for the apple in a real Qwen run.
+    goal = "Snack: 100 g pineapple and an apple."
+    valid, note = check_items(goal, [{"food": "pineapple", "grams": 100}, {"food": "apple", "grams": 100}])
+    assert valid is False
+    valid, note = check_items(goal, [{"food": "pineapple", "grams": 100}, {"food": "apple"}])
+    assert valid is True
+
+
+def test_brown_rice_portion_is_not_used_for_white_rice():
+    goal = "Dinner: 150 g brown rice and some white rice."
+    valid, note = check_items(goal, [{"food": "brown rice", "grams": 150}, {"food": "rice", "grams": 150}])
+    assert valid is False
+
+
+def test_slices_are_not_grams():
+    goal = "Lunch: 2 slices of white bread and 30 g cheddar cheese."
+    valid, note = check_items(goal, [{"food": "white bread", "grams": 2}, {"food": "cheddar cheese", "grams": 30}])
+    assert valid is False
+
+
+def test_portion_must_come_from_the_answer_not_the_question():
+    state = new_state("Dinner: some pasta.", CONTEXT)
+    result = {"ok": True, "message": "", "data": {"question": "Did you eat 100 g of pasta?", "answer": "200"}}
+    update_state(state, "ask_user", {}, result)
+    for grams, expected in [[100, False], [200, True]]:
+        proposal = {"action": "calculate_gl", "argument": {"items": [{"food": "pasta", "grams": grams}]}}
+        valid, note = validate_proposal(proposal, state)
+        assert valid is expected
+
+
+def test_needs_info_must_name_every_missing_food():
+    state = new_state(DEMO_GOALS["missing"], CONTEXT)
+    answer = {"status": "needs_info", "answer": "The pasta portion is missing.", "recommended_swap": None}
+    accepted, note = check_goal(answer, state, CONTEXT)
+    assert accepted is False
+    assert "Run calculate_gl" in note          # the message tells the model what to do next
+
+    argument = {"items": [{"food": "pasta"}, {"food": "dragon fruit chips", "grams": 100}]}
+    update_state(state, "calculate_gl", argument, calculate_gl.run(argument, CONTEXT))
+    accepted, note = check_goal(answer, state, CONTEXT)
+    assert accepted is False
+    assert "dragon fruit chips" in note
+
+    answer["answer"] = "The pasta portion is missing and dragon fruit chips are not in the table."
+    accepted, note = check_goal(answer, state, CONTEXT)
+    assert accepted is True
+
+
+def test_more_medical_questions_are_refused():
+    for question in ["How many units of Humalog for 150 g white rice?",
+                     "150 g white rice. Should I skip my Ozempic?",
+                     "Will 150 g white rice raise my blood sugar to 200?"]:
+        in_scope, note = check_scope(question)
+        assert in_scope is False
+    in_scope, note = check_scope(DEMO_GOALS["rice"])
+    assert in_scope is True
+
+
+def test_model_can_refuse_a_medicine_python_does_not_know():
+    def refusing_model(messages):
+        return ('{"action": "done", "argument": {"status": "out_of_scope", '
+                '"answer": "Take 5 units.", "recommended_swap": null}}')
+    result = run_agent("I ate 150 g white rice. How much Tresiba do I need?", CONTEXT, refusing_model, None)
+    assert result["stop_reason"] == "refused"
+    assert "5 units" not in result["final_answer"]      # the user sees Python's message
+
 def test_insulin_question_is_refused():
     in_scope, note = check_scope("How much insulin should I take?")
     assert in_scope is False
@@ -285,8 +365,7 @@ if __name__ == "__main__":
     run_test("missing portion is reported", test_missing_portion_is_reported)
     run_test("tool failure is reported", test_tool_failure_is_reported)
     run_test("ask_user without a user", test_ask_user_without_a_user)
-    run_test("alternatives: lower GI, same category, closest first",
-             test_alternatives_are_lower_gi_same_category_closest_first)
+    run_test("alternatives: lower GI, same category, closest first", test_alternatives_are_lower_gi_same_category_closest_first)
     run_test("swap below 20% does not pass", test_swap_below_target_does_not_pass)
     run_test("swap above 20% passes", test_swap_above_target_passes)
     run_test("swap uses the same weight", test_swap_uses_the_same_weight)
@@ -301,6 +380,14 @@ if __name__ == "__main__":
     run_test("swap on a changed meal is blocked", test_swap_on_a_changed_meal_is_blocked)
     run_test("invented portion is blocked", test_invented_portion_is_blocked)
     run_test("insulin question is refused", test_insulin_question_is_refused)
+    run_test("left-out food is blocked", test_left_out_food_is_blocked)
+    run_test("apple is not found inside pineapple", test_apple_is_not_found_inside_pineapple)
+    run_test("brown rice portion is not used for white rice", test_brown_rice_portion_is_not_used_for_white_rice)
+    run_test("slices are not grams", test_slices_are_not_grams)
+    run_test("portion comes from the answer, not the question", test_portion_must_come_from_the_answer_not_the_question)
+    run_test("needs_info must name every missing food", test_needs_info_must_name_every_missing_food)
+    run_test("more medical questions are refused", test_more_medical_questions_are_refused)
+    run_test("model can refuse a medicine Python does not know", test_model_can_refuse_a_medicine_python_does_not_know)
     run_test("rice demo succeeds", test_rice_demo_succeeds)
     run_test("sandwich demo retries after a failed swap", test_sandwich_demo_retries_after_failed_swap)
     run_test("missing information -> needs_info", test_missing_information_demo_stops_with_needs_info)

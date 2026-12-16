@@ -58,7 +58,7 @@
       },
       "parse_ok": true,
       "validation_ok": true,
-      "observation": "Accepted: the answer names the missing information that tools reported.",
+      "observation": "Accepted: the answer names all the missing information that tools reported.",
       "check_result": true,
       "state_update": "Python accepted evidence-based done.",
       "continue_or_stop": "stop"
