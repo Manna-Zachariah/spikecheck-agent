@@ -4,6 +4,8 @@
   "stop_reason": "success",
   "final_answer": "The meal GL is 9.9. I have no swap to recommend.",
   "verified_summary": "Meal glycemic load (calculated by Python):\n  - egg, 100.0 g: carbs 1.0 g, GI none, GL 0.0 (low)\n  - orange, 130.0 g: carbs 11.7 g, GI 43.0, GL 5.0 (low)\n  - whole milk, 250.0 g: carbs 12.5 g, GI 39.0, GL 4.9 (low)\n  TOTAL GL: 9.9\nNote: an estimate from a small food table, not a prediction of blood sugar.",
+  "approval": "waiting",
+  "plan_saved": false,
   "steps_used": 2,
   "trace": [
     {

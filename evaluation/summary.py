@@ -11,6 +11,7 @@ from pathlib import Path
 
 from expected import all_expected
 from graders import grade_run
+from fresh_meals import FRESH_MEALS
 from meals import MEALS
 
 
@@ -21,7 +22,7 @@ def grade_folder(folder_name):
     """Grade every saved run. Returns a list of rows, one for each run."""
     answers = all_expected()
     rows = []
-    for meal in MEALS:
+    for meal in MEALS + FRESH_MEALS:
         for trace_file in sorted((RESULTS_FOLDER / folder_name).glob(meal["id"] + "_run*.json")):
             run = json.loads(trace_file.read_text(encoding="utf-8"))
             grade = grade_run(run, answers[meal["id"]], meal)

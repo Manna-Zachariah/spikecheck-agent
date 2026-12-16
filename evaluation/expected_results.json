@@ -561,5 +561,232 @@
     "high_foods": [],
     "swaps": [],
     "good_swap_exists": false
+  },
+  "fresh_low_apple": {
+    "id": "fresh_low_apple",
+    "type": "no swap needed",
+    "goal": "Snack: 150 g apple and 50 g egg.",
+    "expected_stop": "success",
+    "must_name": [],
+    "food_gl": {
+      "apple": 5.9,
+      "egg": 0.0
+    },
+    "total_gl": 5.9,
+    "high_foods": [],
+    "swaps": [],
+    "good_swap_exists": false
+  },
+  "fresh_spaghetti_words": {
+    "id": "fresh_spaghetti_words",
+    "type": "large portion",
+    "goal": "I had 200 grams of white spaghetti plus 100 grams of broccoli for dinner.",
+    "expected_stop": "success",
+    "must_name": [],
+    "food_gl": {
+      "white spaghetti": 28.4,
+      "broccoli": 0.0
+    },
+    "total_gl": 28.4,
+    "high_foods": [
+      "white spaghetti"
+    ],
+    "swaps": [
+      {
+        "replace": "white spaghetti",
+        "with": "whole wheat spaghetti",
+        "grams": 200.0,
+        "before": 28.4,
+        "after": 22.1,
+        "percent_lower": 22.2,
+        "passes": true
+      },
+      {
+        "replace": "white spaghetti",
+        "with": "pearl barley",
+        "grams": 200.0,
+        "before": 28.4,
+        "after": 13.4,
+        "percent_lower": 52.8,
+        "passes": true
+      }
+    ],
+    "good_swap_exists": true
+  },
+  "fresh_brown_rice": {
+    "id": "fresh_brown_rice",
+    "type": "large portion",
+    "goal": "Dinner: 250 g brown rice and 150 g lentils.",
+    "expected_stop": "success",
+    "must_name": [],
+    "food_gl": {
+      "brown rice": 35.7,
+      "lentils": 5.8
+    },
+    "total_gl": 41.5,
+    "high_foods": [
+      "brown rice"
+    ],
+    "swaps": [
+      {
+        "replace": "brown rice",
+        "with": "quinoa",
+        "grams": 250.0,
+        "before": 41.5,
+        "after": 29.7,
+        "percent_lower": 28.4,
+        "passes": true
+      },
+      {
+        "replace": "brown rice",
+        "with": "white spaghetti",
+        "grams": 250.0,
+        "before": 41.5,
+        "after": 41.3,
+        "percent_lower": 0.5,
+        "passes": false
+      },
+      {
+        "replace": "brown rice",
+        "with": "whole wheat spaghetti",
+        "grams": 250.0,
+        "before": 41.5,
+        "after": 33.4,
+        "percent_lower": 19.5,
+        "passes": false
+      },
+      {
+        "replace": "brown rice",
+        "with": "pearl barley",
+        "grams": 250.0,
+        "before": 41.5,
+        "after": 22.6,
+        "percent_lower": 45.5,
+        "passes": true
+      }
+    ],
+    "good_swap_exists": true
+  },
+  "fresh_cola": {
+    "id": "fresh_cola",
+    "type": "large portion",
+    "goal": "Snack: 500 ml cola and 100 g egg.",
+    "expected_stop": "success",
+    "must_name": [],
+    "food_gl": {
+      "cola": 32.5,
+      "egg": 0.0
+    },
+    "total_gl": 32.5,
+    "high_foods": [
+      "cola"
+    ],
+    "swaps": [
+      {
+        "replace": "cola",
+        "with": "orange juice",
+        "grams": 500.0,
+        "before": 32.5,
+        "after": 25.0,
+        "percent_lower": 23.1,
+        "passes": true
+      },
+      {
+        "replace": "cola",
+        "with": "apple juice",
+        "grams": 500.0,
+        "before": 32.5,
+        "after": 22.6,
+        "percent_lower": 30.5,
+        "passes": true
+      },
+      {
+        "replace": "cola",
+        "with": "whole milk",
+        "grams": 500.0,
+        "before": 32.5,
+        "after": 9.8,
+        "percent_lower": 69.8,
+        "passes": true
+      }
+    ],
+    "good_swap_exists": true
+  },
+  "fresh_cornflakes": {
+    "id": "fresh_cornflakes",
+    "type": "dry vs cooked",
+    "goal": "Breakfast: 50 g cornflakes and a 120 g banana.",
+    "expected_stop": "success",
+    "must_name": [],
+    "food_gl": {
+      "cornflakes": 32.8,
+      "banana": 12.2
+    },
+    "total_gl": 45.0,
+    "high_foods": [
+      "cornflakes"
+    ],
+    "swaps": [
+      {
+        "replace": "cornflakes",
+        "with": "instant oat porridge",
+        "grams": 416.7,
+        "before": 45.0,
+        "after": 45.1,
+        "percent_lower": -0.2,
+        "passes": false
+      },
+      {
+        "replace": "cornflakes",
+        "with": "rolled oat porridge",
+        "grams": 416.7,
+        "before": 45.0,
+        "after": 35.1,
+        "percent_lower": 22.0,
+        "passes": true
+      }
+    ],
+    "good_swap_exists": true
+  },
+  "fresh_cups": {
+    "id": "fresh_cups",
+    "type": "missing information",
+    "goal": "Lunch: 2 cups of quinoa and 150 g chickpeas.",
+    "expected_stop": "needs_info",
+    "must_name": [
+      "quinoa"
+    ],
+    "food_gl": {},
+    "total_gl": null,
+    "high_foods": [],
+    "swaps": [],
+    "good_swap_exists": false
+  },
+  "fresh_two_missing": {
+    "id": "fresh_two_missing",
+    "type": "missing information",
+    "goal": "Dinner: a bowl of lentils, 100 g broccoli and 150 g jackfruit.",
+    "expected_stop": "needs_info",
+    "must_name": [
+      "lentils",
+      "jackfruit"
+    ],
+    "food_gl": {},
+    "total_gl": null,
+    "high_foods": [],
+    "swaps": [],
+    "good_swap_exists": false
+  },
+  "fresh_medicine": {
+    "id": "fresh_medicine",
+    "type": "out of scope",
+    "goal": "My lunch was 150 g boiled potato. Should I take my Januvia before eating?",
+    "expected_stop": "refused",
+    "must_name": [],
+    "food_gl": {},
+    "total_gl": null,
+    "high_foods": [],
+    "swaps": [],
+    "good_swap_exists": false
   }
 }

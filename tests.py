@@ -6,7 +6,7 @@ No model, Ollama or Internet is needed. Run with:
 The expected numbers were calculated by hand:
 GL = GI x carbs / 100, carbs = carbs_per_100g x grams / 100.
 """
-
+import tempfile
 from pathlib import Path
 
 import mock_model
@@ -354,6 +354,65 @@ def test_messy_model_mistakes_are_all_caught():
     assert trace[5]["check_result"] is False             # high GL food, no swap tested
     assert result["stop_reason"] == "success"
 
+# --- Part 6. Human approval before saving (LangGraph) -----------------------
+
+def run_with_approval(demo_name, approval_function):
+    """Run a demo and return (result, how many plans were saved)."""
+    with tempfile.TemporaryDirectory() as folder:
+        context = {"interactive": False, "plan_folder": folder}
+        result = run_agent(DEMO_GOALS[demo_name], context, mock_model.make_mock_model(demo_name),
+                           None, approval_function)
+        return result, len(list(Path(folder).glob("*.json")))
+
+
+def say_yes(plan):
+    assert plan["meal_gl"] == 43.2              # the person sees Python's numbers
+    assert plan["swap"]["with"] == "brown rice"
+    return "yes"
+
+
+def say_no(plan):
+    return "no"
+
+
+def say_something_unclear(plan):
+    return "maybe later"
+
+
+def must_not_be_asked(plan):
+    raise AssertionError("Approval should not be requested for this run.")
+
+
+def test_approved_plan_is_saved():
+    result, saved = run_with_approval("rice", say_yes)
+    assert result["approval"] == "approved"
+    assert saved == 1
+
+
+def test_rejected_plan_is_not_saved():
+    result, saved = run_with_approval("rice", say_no)
+    assert result["approval"] == "rejected"
+    assert saved == 0
+
+
+def test_unclear_answer_is_not_approval():
+    result, saved = run_with_approval("rice", say_something_unclear)
+    assert result["approval"] == "rejected"
+    assert saved == 0
+
+
+def test_nothing_is_saved_when_nobody_answers():
+    result, saved = run_with_approval("rice", None)
+    assert result["approval"] == "waiting"
+    assert saved == 0
+
+
+def test_unfinished_runs_never_ask_for_approval():
+    for demo_name in ["missing", "insulin"]:
+        result, saved = run_with_approval(demo_name, must_not_be_asked)
+        assert result["approval"] == "not needed"
+        assert saved == 0
+
 
 def test_model_that_never_finishes_hits_the_budget():
     def endless_model(messages):
@@ -402,4 +461,9 @@ if __name__ == "__main__":
     run_test("insulin demo refused before any model call", test_insulin_demo_is_refused_without_calling_the_model)
     run_test("messy model mistakes are all caught", test_messy_model_mistakes_are_all_caught)
     run_test("model that never finishes hits the budget", test_model_that_never_finishes_hits_the_budget)
+    run_test("approved plan is saved", test_approved_plan_is_saved)
+    run_test("rejected plan is not saved", test_rejected_plan_is_not_saved)
+    run_test("unclear answer is not approval", test_unclear_answer_is_not_approval)
+    run_test("nothing is saved when nobody answers", test_nothing_is_saved_when_nobody_answers)
+    run_test("unfinished runs never ask for approval", test_unfinished_runs_never_ask_for_approval)
     print("\nAll tests passed.")

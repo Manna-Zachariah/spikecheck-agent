@@ -4,6 +4,8 @@
   "stop_reason": "success",
   "final_answer": "The meal GL is 24.8. I have no swap to recommend.",
   "verified_summary": "Meal glycemic load (calculated by Python):\n  - mango, 300.0 g: carbs 39.0 g, GI 51.0, GL 19.9 (medium)\n  - whole milk, 250.0 g: carbs 12.5 g, GI 39.0, GL 4.9 (low)\n  TOTAL GL: 24.8\nNote: an estimate from a small food table, not a prediction of blood sugar.",
+  "approval": "waiting",
+  "plan_saved": false,
   "steps_used": 2,
   "trace": [
     {

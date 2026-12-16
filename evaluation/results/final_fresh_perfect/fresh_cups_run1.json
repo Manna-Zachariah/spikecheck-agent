@@ -1,0 +1,79 @@
+{
+  "goal": "Lunch: 2 cups of quinoa and 150 g chickpeas.",
+  "model": "perfect fake model",
+  "stop_reason": "needs_info",
+  "final_answer": "Information is missing for: quinoa.",
+  "verified_summary": "No complete meal calculation was verified.\nProblem reported by a tool: missing_portion (quinoa)\nNote: an estimate from a small food table, not a prediction of blood sugar.",
+  "approval": "not needed",
+  "plan_saved": false,
+  "steps_used": 2,
+  "trace": [
+    {
+      "step": 1,
+      "raw_reply": "{\"action\": \"calculate_gl\", \"argument\": {\"items\": [{\"food\": \"quinoa\"}, {\"food\": \"chickpeas\", \"grams\": 150}]}}",
+      "action": "calculate_gl",
+      "argument": {
+        "items": [
+          {
+            "food": "quinoa"
+          },
+          {
+            "food": "chickpeas",
+            "grams": 150
+          }
+        ]
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": {
+        "ok": false,
+        "message": "Could not calculate the whole meal. Problems: quinoa (missing_portion). The total only covers the foods that could be calculated.",
+        "data": {
+          "items": [
+            {
+              "food": "chickpeas",
+              "grams": 150.0,
+              "gi": 28.0,
+              "carbs_g": 30.0,
+              "gl": 8.4,
+              "rating": "low",
+              "note": ""
+            }
+          ],
+          "total_gl": 8.4,
+          "total_carbs_g": 30.0,
+          "problems": [
+            {
+              "food": "quinoa",
+              "problem": "missing_portion"
+            }
+          ],
+          "problem": "missing_portion"
+        }
+      },
+      "check_result": false,
+      "state_update": "Tool result recorded and added to the conversation.",
+      "continue_or_stop": "continue"
+    },
+    {
+      "step": 2,
+      "raw_reply": "{\"action\": \"done\", \"argument\": {\"status\": \"needs_info\", \"answer\": \"Information is missing for: quinoa.\", \"recommended_swap\": null}}",
+      "action": "done",
+      "argument": {
+        "status": "needs_info",
+        "answer": "Information is missing for: quinoa.",
+        "recommended_swap": null
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": "Accepted: the answer names all the missing information that tools reported.",
+      "check_result": true,
+      "state_update": "Python accepted evidence-based done.",
+      "continue_or_stop": "stop"
+    }
+  ],
+  "seconds": 0.0,
+  "version": "final",
+  "meal_id": "fresh_cups",
+  "run_number": 1
+}

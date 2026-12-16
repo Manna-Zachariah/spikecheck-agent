@@ -4,6 +4,8 @@
   "stop_reason": "success",
   "final_answer": "The meal GL is 41.4. A better choice is whole wheat bread.",
   "verified_summary": "Meal glycemic load (calculated by Python):\n  - white bread, 120.0 g: carbs 55.2 g, GI 75.0, GL 41.4 (high)\n  - egg, 100.0 g: carbs 1.0 g, GI none, GL 0.0 (low)\n  TOTAL GL: 41.4\nSwap tested: white bread -> whole wheat bread (120.0 g): 41.4 -> 32.9, 20.5% lower, PASSED\nNote: an estimate from a small food table, not a prediction of blood sugar.",
+  "approval": "waiting",
+  "plan_saved": false,
   "steps_used": 4,
   "trace": [
     {

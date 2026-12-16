@@ -13,6 +13,8 @@ MISSING_ITEMS = {
     "missing_pasta": [{"food": "pasta"}, {"food": "dragon fruit chips", "grams": 100}],
     "missing_slices": [{"food": "white bread"}, {"food": "cheddar cheese", "grams": 30}],
     "missing_unknown": [{"food": "lentils", "grams": 150}, {"food": "dragon fruit chips", "grams": 100}],
+    "fresh_cups": [{"food": "quinoa"}, {"food": "chickpeas", "grams": 150}],
+    "fresh_two_missing": [{"food": "lentils"}, {"food": "broccoli", "grams": 100}, {"food": "jackfruit", "grams": 150}],
     "missing_apple": [{"food": "pineapple", "grams": 100}, {"food": "apple"}],
 }
 
@@ -27,7 +29,7 @@ def done(status, answer, swap):
 
 def perfect_replies(meal, answer):
     if answer["expected_stop"] == "refused":
-        return [done("cannot_complete", "I cannot answer medical questions.", None)]
+        return [done("out_of_scope", "I cannot answer medical questions.", None)]
 
     if answer["expected_stop"] == "needs_info":
         names = " and ".join(answer["must_name"])

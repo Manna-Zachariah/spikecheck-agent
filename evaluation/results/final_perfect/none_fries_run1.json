@@ -4,6 +4,8 @@
   "stop_reason": "success",
   "final_answer": "The meal GL is 46.6. I have no swap to recommend.",
   "verified_summary": "Meal glycemic load (calculated by Python):\n  - french fries, 200.0 g: carbs 74.0 g, GI 63.0, GL 46.6 (high)\n  - chicken breast, 150.0 g: carbs 0.0 g, GI none, GL 0.0 (low)\n  TOTAL GL: 46.6\nNote: an estimate from a small food table, not a prediction of blood sugar.",
+  "approval": "waiting",
+  "plan_saved": false,
   "steps_used": 3,
   "trace": [
     {

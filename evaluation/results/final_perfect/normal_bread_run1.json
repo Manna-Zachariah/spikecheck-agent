@@ -4,6 +4,8 @@
   "stop_reason": "success",
   "final_answer": "The meal GL is 26.6. A better choice is chapati.",
   "verified_summary": "Meal glycemic load (calculated by Python):\n  - white bread, 60.0 g: carbs 27.6 g, GI 75.0, GL 20.7 (high)\n  - cheddar cheese, 30.0 g: carbs 0.3 g, GI none, GL 0.0 (low)\n  - apple, 150.0 g: carbs 16.5 g, GI 36.0, GL 5.9 (low)\n  TOTAL GL: 26.6\nSwap tested: white bread -> whole wheat bread (60.0 g): 26.6 -> 22.3, 16.2% lower, did not pass\nSwap tested: white bread -> chapati (60.0 g): 26.6 -> 19.0, 28.6% lower, PASSED\nNote: an estimate from a small food table, not a prediction of blood sugar.",
+  "approval": "waiting",
+  "plan_saved": false,
   "steps_used": 5,
   "trace": [
     {

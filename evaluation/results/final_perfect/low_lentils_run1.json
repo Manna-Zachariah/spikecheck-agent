@@ -4,6 +4,8 @@
   "stop_reason": "success",
   "final_answer": "The meal GL is 11.7. I have no swap to recommend.",
   "verified_summary": "Meal glycemic load (calculated by Python):\n  - lentils, 150.0 g: carbs 18.0 g, GI 32.0, GL 5.8 (low)\n  - broccoli, 100.0 g: carbs 4.0 g, GI none, GL 0.0 (low)\n  - apple, 150.0 g: carbs 16.5 g, GI 36.0, GL 5.9 (low)\n  TOTAL GL: 11.7\nNote: an estimate from a small food table, not a prediction of blood sugar.",
+  "approval": "waiting",
+  "plan_saved": false,
   "steps_used": 2,
   "trace": [
     {

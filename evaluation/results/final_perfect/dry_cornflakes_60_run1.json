@@ -4,6 +4,8 @@
   "stop_reason": "success",
   "final_answer": "The meal GL is 44.3. A better choice is rolled oat porridge.",
   "verified_summary": "Meal glycemic load (calculated by Python):\n  - cornflakes, 60.0 g: carbs 48.6 g, GI 81.0, GL 39.4 (high)\n  - whole milk, 250.0 g: carbs 12.5 g, GI 39.0, GL 4.9 (low)\n  TOTAL GL: 44.3\nSwap tested: cornflakes -> instant oat porridge (500.0 g): 44.3 -> 44.4, 0.2% HIGHER, did not pass\nSwap tested: cornflakes -> rolled oat porridge (500.0 g): 44.3 -> 32.4, 26.9% lower, PASSED\nNote: an estimate from a small food table, not a prediction of blood sugar.",
+  "approval": "waiting",
+  "plan_saved": false,
   "steps_used": 5,
   "trace": [
     {

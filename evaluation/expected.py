@@ -10,7 +10,7 @@ Run:
 import csv
 import json
 from pathlib import Path
-
+from fresh_meals import FRESH_MEALS
 from meals import MEALS
 
 
@@ -158,7 +158,7 @@ def all_expected():
     """The answer key for all meals, as a dictionary from meal id to answer."""
     foods = read_foods()
     answers = {}
-    for meal in MEALS:
+    for meal in MEALS + FRESH_MEALS:
         answers[meal["id"]] = expected_for(meal, foods)
     return answers
 

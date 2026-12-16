@@ -4,6 +4,8 @@
   "stop_reason": "needs_info",
   "final_answer": "Information is missing for: white bread.",
   "verified_summary": "No complete meal calculation was verified.\nProblem reported by a tool: missing_portion (white bread)\nNote: an estimate from a small food table, not a prediction of blood sugar.",
+  "approval": "not needed",
+  "plan_saved": false,
   "steps_used": 2,
   "trace": [
     {

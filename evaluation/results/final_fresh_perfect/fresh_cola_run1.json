@@ -1,0 +1,171 @@
+{
+  "goal": "Snack: 500 ml cola and 100 g egg.",
+  "model": "perfect fake model",
+  "stop_reason": "success",
+  "final_answer": "The meal GL is 32.5. A better choice is orange juice.",
+  "verified_summary": "Meal glycemic load (calculated by Python):\n  - cola, 500.0 g: carbs 55.0 g, GI 59.0, GL 32.5 (high)\n  - egg, 100.0 g: carbs 1.0 g, GI none, GL 0.0 (low)\n  TOTAL GL: 32.5\nSwap tested: cola -> orange juice (500.0 g): 32.5 -> 25.0, 23.1% lower, PASSED\nNote: an estimate from a small food table, not a prediction of blood sugar.",
+  "approval": "waiting",
+  "plan_saved": false,
+  "steps_used": 4,
+  "trace": [
+    {
+      "step": 1,
+      "raw_reply": "{\"action\": \"calculate_gl\", \"argument\": {\"items\": [{\"food\": \"cola\", \"grams\": 500}, {\"food\": \"egg\", \"grams\": 100}]}}",
+      "action": "calculate_gl",
+      "argument": {
+        "items": [
+          {
+            "food": "cola",
+            "grams": 500
+          },
+          {
+            "food": "egg",
+            "grams": 100
+          }
+        ]
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": {
+        "ok": true,
+        "message": "Meal glycemic load is 32.5.",
+        "data": {
+          "items": [
+            {
+              "food": "cola",
+              "grams": 500.0,
+              "gi": 59.0,
+              "carbs_g": 55.0,
+              "gl": 32.5,
+              "rating": "high",
+              "note": ""
+            },
+            {
+              "food": "egg",
+              "grams": 100.0,
+              "gi": null,
+              "carbs_g": 1.0,
+              "gl": 0.0,
+              "rating": "low",
+              "note": "No GI value: almost no carbohydrate, so GL is counted as 0."
+            }
+          ],
+          "total_gl": 32.5,
+          "total_carbs_g": 56.0,
+          "problems": [],
+          "rating": "high"
+        }
+      },
+      "check_result": true,
+      "state_update": "Tool result recorded and added to the conversation.",
+      "continue_or_stop": "continue"
+    },
+    {
+      "step": 2,
+      "raw_reply": "{\"action\": \"find_alternatives\", \"argument\": {\"food\": \"cola\"}}",
+      "action": "find_alternatives",
+      "argument": {
+        "food": "cola"
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": {
+        "ok": true,
+        "message": "Found 3 lower-GI alternatives, closest first.",
+        "data": {
+          "food": "cola",
+          "category": "drink",
+          "alternatives": [
+            {
+              "food": "orange juice",
+              "gi": 50.0,
+              "carbs_per_100g": 10.0,
+              "serving_g": 250.0
+            },
+            {
+              "food": "apple juice",
+              "gi": 41.0,
+              "carbs_per_100g": 11.0,
+              "serving_g": 250.0
+            },
+            {
+              "food": "whole milk",
+              "gi": 39.0,
+              "carbs_per_100g": 5.0,
+              "serving_g": 250.0
+            }
+          ]
+        }
+      },
+      "check_result": true,
+      "state_update": "Tool result recorded and added to the conversation.",
+      "continue_or_stop": "continue"
+    },
+    {
+      "step": 3,
+      "raw_reply": "{\"action\": \"test_swap\", \"argument\": {\"items\": [{\"food\": \"cola\", \"grams\": 500}, {\"food\": \"egg\", \"grams\": 100}], \"replace\": \"cola\", \"with\": \"orange juice\"}}",
+      "action": "test_swap",
+      "argument": {
+        "items": [
+          {
+            "food": "cola",
+            "grams": 500
+          },
+          {
+            "food": "egg",
+            "grams": 100
+          }
+        ],
+        "replace": "cola",
+        "with": "orange juice"
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": {
+        "ok": true,
+        "message": "Swap PASSED. orange juice at 500.0 g: meal GL goes from 32.5 to 25.0 (23.1% lower, target 20% lower).",
+        "data": {
+          "replace": "cola",
+          "with": "orange juice",
+          "with_grams": 500.0,
+          "grams_note": "Same weight as the original food.",
+          "before_total_gl": 32.5,
+          "after_total_gl": 25.0,
+          "reduction": 7.5,
+          "reduction_percent": 23.1,
+          "target_percent": 20,
+          "passed": true,
+          "new_item_gl": 25.0,
+          "new_item_rating": "high",
+          "new_item_is_low": false
+        }
+      },
+      "check_result": true,
+      "state_update": "Tool result recorded and added to the conversation.",
+      "continue_or_stop": "continue"
+    },
+    {
+      "step": 4,
+      "raw_reply": "{\"action\": \"done\", \"argument\": {\"status\": \"complete\", \"answer\": \"The meal GL is 32.5. A better choice is orange juice.\", \"recommended_swap\": {\"replace\": \"cola\", \"with\": \"orange juice\"}}}",
+      "action": "done",
+      "argument": {
+        "status": "complete",
+        "answer": "The meal GL is 32.5. A better choice is orange juice.",
+        "recommended_swap": {
+          "replace": "cola",
+          "with": "orange juice"
+        }
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": "Accepted: meal GL came from calculate_gl and the recommended swap passed test_swap (23.1% lower).",
+      "check_result": true,
+      "state_update": "Python accepted evidence-based done.",
+      "continue_or_stop": "stop"
+    }
+  ],
+  "seconds": 0.0,
+  "version": "final",
+  "meal_id": "fresh_cola",
+  "run_number": 1
+}

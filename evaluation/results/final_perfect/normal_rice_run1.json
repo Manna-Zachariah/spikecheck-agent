@@ -4,6 +4,8 @@
   "stop_reason": "success",
   "final_answer": "The meal GL is 43.2. A better choice is brown rice.",
   "verified_summary": "Meal glycemic load (calculated by Python):\n  - white rice, 150.0 g: carbs 42.0 g, GI 73.0, GL 30.7 (high)\n  - chicken breast, 150.0 g: carbs 0.0 g, GI none, GL 0.0 (low)\n  - orange juice, 250.0 g: carbs 25.0 g, GI 50.0, GL 12.5 (medium)\n  TOTAL GL: 43.2\nSwap tested: white rice -> brown rice (150.0 g): 43.2 -> 33.9, 21.5% lower, PASSED\nNote: an estimate from a small food table, not a prediction of blood sugar.",
+  "approval": "waiting",
+  "plan_saved": false,
   "steps_used": 4,
   "trace": [
     {

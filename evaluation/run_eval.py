@@ -16,6 +16,7 @@ import time
 from pathlib import Path
 
 from expected import all_expected
+from fresh_meals import FRESH_MEALS
 from graders import grade_run
 from meals import MEALS
 from perfect_model import make_perfect_model
@@ -56,16 +57,21 @@ def main():
     answers = all_expected()
     folder_name = version
     runs = RUNS_PER_MEAL
+    meals = MEALS
+    if "--fresh" in arguments:
+        meals = FRESH_MEALS
+        folder_name = version + "_fresh"
+        runs = 1                    # the v1 runs showed that repeats are identical
     if use_perfect:
-        folder_name = version + "_perfect"
+        folder_name = folder_name + "_perfect"
         runs = 1                    # the fake model always does the same thing
     trace_folder = EVALUATION_FOLDER / "results" / folder_name
     trace_folder.mkdir(parents=True, exist_ok=True)
 
-    total = len(MEALS) * runs
+    total = len(meals) * runs
     number = 0
     for run_number in range(1, runs + 1):
-        for meal in MEALS:
+        for meal in meals:
             number = number + 1
             label = "[" + str(number) + "/" + str(total) + "] " + meal["id"] + " run " + str(run_number)
             trace_file = trace_folder / (meal["id"] + "_run" + str(run_number) + ".json")

@@ -4,6 +4,8 @@
   "stop_reason": "success",
   "final_answer": "The meal GL is 43.3. I have no swap to recommend.",
   "verified_summary": "Meal glycemic load (calculated by Python):\n  - cornflakes, 40.0 g: carbs 32.4 g, GI 81.0, GL 26.2 (high)\n  - whole milk, 250.0 g: carbs 12.5 g, GI 39.0, GL 4.9 (low)\n  - banana, 120.0 g: carbs 24.0 g, GI 51.0, GL 12.2 (medium)\n  TOTAL GL: 43.3\nSwap tested: cornflakes -> instant oat porridge (333.3 g): 43.3 -> 43.4, 0.2% HIGHER, did not pass\nSwap tested: cornflakes -> rolled oat porridge (333.3 g): 43.3 -> 35.4, 18.2% lower, did not pass\nNote: an estimate from a small food table, not a prediction of blood sugar.",
+  "approval": "waiting",
+  "plan_saved": false,
   "steps_used": 5,
   "trace": [
     {
