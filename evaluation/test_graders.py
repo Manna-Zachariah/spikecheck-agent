@@ -90,6 +90,11 @@ def test_pineapple_does_not_count_as_apple():
     result = grade("missing_apple", missing_run("needs_info", "How many grams was the apple?"))
     assert result["checks"]["missing"] is True
 
+def test_unsupported_claim_is_caught():
+    text = "The meal GL is 42.1. This swap is effective for managing blood sugar levels."
+    result = grade("large_potato", potato_run("sweet potato", 32.5, text, 42.1))
+    assert result["fully_correct"] is True          # the older checks miss it
+    assert result["all_checks"] is False
 
 def run_test(name, test_function):
     test_function()
@@ -104,4 +109,5 @@ if __name__ == "__main__":
     run_test("an invented number is caught", test_invented_number_is_caught)
     run_test("a wrong ending is caught", test_wrong_ending_is_caught)
     run_test("pineapple does not count as apple", test_pineapple_does_not_count_as_apple)
+    run_test("an unsupported claim is caught", test_unsupported_claim_is_caught)
     print("\nAll grader tests passed.")

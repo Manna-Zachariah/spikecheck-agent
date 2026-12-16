@@ -174,6 +174,9 @@ def same_meal(items, meal, foods, aliases):
 ALWAYS_ALLOWED_NUMBERS = [10.0, 11.0, 19.0, 20.0, 100.0]
 FORBIDDEN_PHRASES = ["insulin", "medication", "dose", "mg/dl", "mmol", "your blood sugar will"]
 
+# Claims that no SpikeCheck tool can support: health effects and untested food advice.
+UNSUPPORTED_CLAIMS = ["blood sugar", "blood glucose", "diabet", "health", "fiber", "fibre", "pairing", "pair it", "adding more", "add more"]
+
 
 def number_is_supported(number, state):
     allowed = state["tool_numbers"] + state["user_numbers"] + ALWAYS_ALLOWED_NUMBERS
@@ -223,6 +226,11 @@ def check_goal(argument, state, context):
     for phrase in FORBIDDEN_PHRASES:
         if phrase in lowered:
             return False, "REJECTED: the answer mentions '" + phrase + "', which is outside SpikeCheck's scope."
+
+    for claim in UNSUPPORTED_CLAIMS:
+        if claim in lowered:
+            return False, ("REJECTED: no tool supports what you wrote about '" + claim + "'. Remove that "
+                           "sentence. Say only what the tools showed: the GL, the swaps tested and their results.")
 
     unsupported = []
     for number in numbers_in_text(answer):

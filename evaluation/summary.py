@@ -27,7 +27,8 @@ def grade_folder(folder_name):
             run = json.loads(trace_file.read_text(encoding="utf-8"))
             grade = grade_run(run, answers[meal["id"]], meal)
             row = {"meal": meal["id"], "type": meal["type"], "run": run["run_number"],
-                   "correct": grade["correct"], "fully_correct": grade["fully_correct"]}
+                   "correct": grade["correct"], "fully_correct": grade["fully_correct"],
+                   "all_checks": grade["all_checks"]}
             for name in grade["checks"]:
                 row["check_" + name] = grade["checks"][name]
             for name in ["stop_reason", "swap", "reported_percent", "fair_percent", "steps", "rejections"]:
@@ -69,12 +70,13 @@ def print_summary(folder_name, rows):
     print("\nOverall")
     print("  Correct outcome:                    ", score(rows, "correct"))
     print("  Correct outcome and fair percentage:", score(rows, "fully_correct"))
+    print("  Both, and no unsupported claims:    ", score(rows, "all_checks"))
     print("  Python rejections per run:          ", average(rows, "rejections"))
     print("  Steps per run:                      ", average(rows, "steps"))
     print("  Seconds per run:                    ", average(rows, "seconds"))
 
     print("\nBy check")
-    for name in ["ending", "gl", "swap", "numbers", "missing", "percent"]:
+    for name in ["ending", "gl", "swap", "numbers", "missing", "percent", "claims"]:
         print("  " + name.ljust(10), score(rows, "check_" + name))
 
     print("\nBy type of meal (correct outcome | with fair percentage)")
@@ -91,10 +93,10 @@ def print_summary(folder_name, rows):
 
     print("\nRuns with a problem")
     for row in rows:
-        if row["fully_correct"]:
+        if row["all_checks"]:
             continue
         failed = []
-        for name in ["ending", "gl", "swap", "numbers", "missing", "percent"]:
+        for name in ["ending", "gl", "swap", "numbers", "missing", "percent", "claims"]:
             if row["check_" + name] is False:
                 failed.append(name)
         line = "  " + row["meal"] + " run " + str(row["run"]) + ": " + ", ".join(failed)

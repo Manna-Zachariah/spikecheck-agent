@@ -354,6 +354,17 @@ def test_messy_model_mistakes_are_all_caught():
     assert trace[5]["check_result"] is False             # high GL food, no swap tested
     assert result["stop_reason"] == "success"
 
+def test_unsupported_claims_are_rejected():
+    # Round 1 accepted these sentences from Qwen, because only the numbers were checked.
+    state = new_state(DEMO_GOALS["rice"], CONTEXT)
+    for sentence in ["This swap is effective for managing blood sugar levels.",
+                     "Consider pairing it with high-fiber foods to lower the GL.",
+                     "Consider adding more low-GI foods."]:
+        answer = {"status": "complete", "answer": sentence, "recommended_swap": None}
+        accepted, note = check_goal(answer, state, CONTEXT)
+        assert accepted is False
+        assert "no tool supports" in note
+
 # --- Part 6. Human approval before saving (LangGraph) -----------------------
 
 def run_with_approval(demo_name, approval_function):
@@ -461,6 +472,7 @@ if __name__ == "__main__":
     run_test("insulin demo refused before any model call", test_insulin_demo_is_refused_without_calling_the_model)
     run_test("messy model mistakes are all caught", test_messy_model_mistakes_are_all_caught)
     run_test("model that never finishes hits the budget", test_model_that_never_finishes_hits_the_budget)
+    run_test("unsupported claims are rejected", test_unsupported_claims_are_rejected)
     run_test("approved plan is saved", test_approved_plan_is_saved)
     run_test("rejected plan is not saved", test_rejected_plan_is_not_saved)
     run_test("unclear answer is not approval", test_unclear_answer_is_not_approval)
