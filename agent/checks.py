@@ -116,8 +116,9 @@ def validate_proposal(proposal, state):
             if "grams" in item and item["grams"] is not None:
                 if not portion_was_given(item["food"], item["grams"], state, foods, aliases):
                     return False, ("The portion " + str(item["grams"]) + " g for " + item["food"]
-                                   + " was not given by the user for that food. "
-                                   + "Leave grams out or ask the user.")
+                                   + " was not given by the user for that food. Do not guess. "
+                                   + "Send exactly this, and the tool will report what is missing: "
+                                   + corrected_proposal(argument["items"], state, foods, aliases))
 
         # Enforced rule: every food the user listed must be in the calculation.
         left_out = left_out_parts(argument["items"], state, foods, aliases)
@@ -137,6 +138,16 @@ def validate_proposal(proposal, state):
 
     return True, "Validation succeeded."
 
+def corrected_proposal(items, state, foods, aliases):
+    """The same calculate_gl proposal, without the portions the model guessed."""
+    corrected = []
+    for item in items:
+        new_item = {"food": item["food"]}
+        if item.get("grams") is not None:
+            if portion_was_given(item["food"], item["grams"], state, foods, aliases):
+                new_item["grams"] = item["grams"]
+        corrected.append(new_item)
+    return json.dumps({"action": "calculate_gl", "argument": {"items": corrected}})
 
 def same_meal(items, meal, foods, aliases):
     """True if items (from test_swap) describe the same foods and grams as

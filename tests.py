@@ -250,6 +250,12 @@ def test_slices_are_not_grams():
     valid, note = check_items(goal, [{"food": "white bread", "grams": 2}, {"food": "cheddar cheese", "grams": 30}])
     assert valid is False
 
+def test_blocked_guess_gets_a_corrected_proposal():
+    # A real Qwen run repeated the same guess 3 times when the message was vague.
+    goal = "Lunch: 3 pieces of chapati and 150 g mango."
+    valid, note = check_items(goal, [{"food": "chapati", "grams": 150}, {"food": "mango", "grams": 150}])
+    assert valid is False
+    assert '{"food": "chapati"}, {"food": "mango", "grams": 150}' in note
 
 def test_portion_must_come_from_the_answer_not_the_question():
     state = new_state("Dinner: some pasta.", CONTEXT)
@@ -384,6 +390,7 @@ if __name__ == "__main__":
     run_test("apple is not found inside pineapple", test_apple_is_not_found_inside_pineapple)
     run_test("brown rice portion is not used for white rice", test_brown_rice_portion_is_not_used_for_white_rice)
     run_test("slices are not grams", test_slices_are_not_grams)
+    run_test("blocked guess gets a corrected proposal", test_blocked_guess_gets_a_corrected_proposal)
     run_test("portion comes from the answer, not the question", test_portion_must_come_from_the_answer_not_the_question)
     run_test("needs_info must name every missing food", test_needs_info_must_name_every_missing_food)
     run_test("more medical questions are refused", test_more_medical_questions_are_refused)
