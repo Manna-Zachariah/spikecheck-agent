@@ -61,9 +61,9 @@ SCRIPTS = {
         reply("done", {
             "status": "complete",
             "answer": "Your breakfast has a glycemic load of 43.3. Cornflakes are high (GL 26.2). "
-                      "Instant oat porridge only lowered the meal GL by 14.8%, below the 20% target. "
-                      "A 250 g serving of rolled oat porridge lowers it from 43.3 to 30.9, which is 28.6% lower.",
-            "recommended_swap": {"replace": "cornflakes", "with": "rolled oat porridge"},
+                      "Instant oat porridge does not lower it. Rolled oat porridge lowers it by 18.2%, "
+                      "which is below the 20% target, so I have no swap to recommend.",
+            "recommended_swap": None,
         }),
     ],
 

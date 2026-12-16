@@ -1,0 +1,82 @@
+{
+  "goal": "Snack: 300 g mango and 250 ml whole milk.",
+  "model": "perfect fake model",
+  "stop_reason": "success",
+  "final_answer": "The meal GL is 24.8. I have no swap to recommend.",
+  "verified_summary": "Meal glycemic load (calculated by Python):\n  - mango, 300.0 g: carbs 39.0 g, GI 51.0, GL 19.9 (medium)\n  - whole milk, 250.0 g: carbs 12.5 g, GI 39.0, GL 4.9 (low)\n  TOTAL GL: 24.8\nNote: an estimate from a small food table, not a prediction of blood sugar.",
+  "steps_used": 2,
+  "trace": [
+    {
+      "step": 1,
+      "raw_reply": "{\"action\": \"calculate_gl\", \"argument\": {\"items\": [{\"food\": \"mango\", \"grams\": 300}, {\"food\": \"whole milk\", \"grams\": 250}]}}",
+      "action": "calculate_gl",
+      "argument": {
+        "items": [
+          {
+            "food": "mango",
+            "grams": 300
+          },
+          {
+            "food": "whole milk",
+            "grams": 250
+          }
+        ]
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": {
+        "ok": true,
+        "message": "Meal glycemic load is 24.8.",
+        "data": {
+          "items": [
+            {
+              "food": "mango",
+              "grams": 300.0,
+              "gi": 51.0,
+              "carbs_g": 39.0,
+              "gl": 19.9,
+              "rating": "medium",
+              "note": ""
+            },
+            {
+              "food": "whole milk",
+              "grams": 250.0,
+              "gi": 39.0,
+              "carbs_g": 12.5,
+              "gl": 4.9,
+              "rating": "low",
+              "note": ""
+            }
+          ],
+          "total_gl": 24.8,
+          "total_carbs_g": 51.5,
+          "problems": [],
+          "rating": "high"
+        }
+      },
+      "check_result": true,
+      "state_update": "Tool result recorded and added to the conversation.",
+      "continue_or_stop": "continue"
+    },
+    {
+      "step": 2,
+      "raw_reply": "{\"action\": \"done\", \"argument\": {\"status\": \"complete\", \"answer\": \"The meal GL is 24.8. I have no swap to recommend.\", \"recommended_swap\": null}}",
+      "action": "done",
+      "argument": {
+        "status": "complete",
+        "answer": "The meal GL is 24.8. I have no swap to recommend.",
+        "recommended_swap": null
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": "Accepted: meal GL came from calculate_gl and no untested swap is recommended.",
+      "check_result": true,
+      "state_update": "Python accepted evidence-based done.",
+      "continue_or_stop": "stop"
+    }
+  ],
+  "seconds": 0.0,
+  "version": "final",
+  "meal_id": "low_mango",
+  "run_number": 1
+}

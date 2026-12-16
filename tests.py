@@ -126,6 +126,43 @@ def test_swap_above_target_passes():
     assert result["data"]["reduction_percent"] == 28.6
     assert result["data"]["passed"] is True
 
+def swap_result(items, replace, new_food):
+    return test_swap.run({"items": items, "replace": replace, "with": new_food}, CONTEXT)["data"]
+
+
+def test_swap_uses_the_same_weight():
+    # v1 compared 300 g white rice with one 150 g serving and reported 65.1% lower.
+    meal = [{"food": "white rice", "grams": 300}, {"food": "broccoli", "grams": 100}]
+    data = swap_result(meal, "white rice", "brown rice")
+    assert data["with_grams"] == 300.0
+    assert data["reduction_percent"] == 30.2
+    assert data["passed"] is True
+
+
+def test_bad_potato_swap_no_longer_passes():
+    # v1 passed this swap at 33.5% lower, because it used a smaller portion of fries.
+    meal = [{"food": "boiled potato", "grams": 300}, {"food": "chicken breast", "grams": 150}]
+    data = swap_result(meal, "boiled potato", "french fries")
+    assert data["with_grams"] == 300.0
+    assert data["reduction_percent"] == -66.0
+    assert data["passed"] is False
+
+
+def test_dry_and_cooked_foods_use_the_same_servings():
+    # 40 g cornflakes = 1.33 servings of 30 g -> 1.33 x 250 g = 333.3 g porridge.
+    meal = [{"food": "cornflakes", "grams": 40}, {"food": "whole milk", "grams": 250},
+            {"food": "banana", "grams": 120}]
+    data = swap_result(meal, "cornflakes", "rolled oat porridge")
+    assert data["with_grams"] == 333.3
+    assert data["reduction_percent"] == 18.2
+    assert data["passed"] is False
+
+
+def test_model_cannot_choose_the_new_portion():
+    argument = {"items": RICE_MEAL, "replace": "white rice", "with": "brown rice", "with_grams": 50}
+    valid, note = test_swap.validate(argument)
+    assert valid is False
+
 
 # --- Part 4. Parser, validator and scope check ------------------------------
 
@@ -191,6 +228,10 @@ def test_rice_demo_succeeds():
     result = quiet_run("rice", CONTEXT)
     assert result["stop_reason"] == "success"
 
+def test_breakfast_demo_reports_that_no_swap_passes():
+    result = quiet_run("breakfast", CONTEXT)
+    assert result["stop_reason"] == "success"
+    assert result["trace"][-1]["argument"]["recommended_swap"] is None
 
 def test_sandwich_demo_retries_after_failed_swap():
     result = quiet_run("sandwich", CONTEXT)
@@ -248,6 +289,11 @@ if __name__ == "__main__":
              test_alternatives_are_lower_gi_same_category_closest_first)
     run_test("swap below 20% does not pass", test_swap_below_target_does_not_pass)
     run_test("swap above 20% passes", test_swap_above_target_passes)
+    run_test("swap uses the same weight", test_swap_uses_the_same_weight)
+    run_test("bad potato swap no longer passes", test_bad_potato_swap_no_longer_passes)
+    run_test("dry and cooked foods use the same servings", test_dry_and_cooked_foods_use_the_same_servings)
+    run_test("model cannot choose the new portion", test_model_cannot_choose_the_new_portion)
+    run_test("breakfast demo reports that no swap passes", test_breakfast_demo_reports_that_no_swap_passes)
     run_test("bad JSON is caught by the parser", test_bad_json_is_caught_by_parser)
     run_test("disallowed action is blocked", test_disallowed_action_is_blocked)
     run_test("portion from another food is blocked", test_portion_from_another_food_is_blocked)

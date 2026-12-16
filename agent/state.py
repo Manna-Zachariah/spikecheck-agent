@@ -7,6 +7,7 @@ import re
 
 from agent.checks import numbers_in_text
 from tools.food_table import table_path_from
+from tools.meal_math import change_text
 
 
 # ---------------------------------------------------------------------------
@@ -108,8 +109,8 @@ def verified_summary(state):
         result_word = "PASSED" if swap["passed"] else "did not pass"
         lines.append("Swap tested: " + swap["replace"] + " -> " + swap["with"] + " ("
                      + str(swap["with_grams"]) + " g): " + str(swap["before_total_gl"]) + " -> "
-                     + str(swap["after_total_gl"]) + ", " + str(swap["reduction_percent"])
-                     + "% lower, " + result_word)
+                     + str(swap["after_total_gl"]) + ", " + change_text(swap["reduction_percent"])
+                     + ", " + result_word)
 
     for problem in state["problems"]:
         lines.append("Problem reported by a tool: " + problem["problem"]

@@ -39,7 +39,7 @@ Allowed actions:
 3. find_alternatives: argument {"food": "name"}
    List lower-GI foods in the same category, closest first.
 4. test_swap: argument {"items": [...same meal...], "replace": "name", "with": "name"}
-   Recalculate the meal with one food replaced. The table serving size is used
+   Recalculate the meal with one food replaced. Python chooses a fair portion
    for the new food. A swap passes only if meal GL drops by at least 20%.
    If a swap does not pass, test another alternative.
 5. ask_user: argument {"question": "text"}

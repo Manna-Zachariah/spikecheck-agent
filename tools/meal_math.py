@@ -20,6 +20,27 @@ def gl_rating(gl):
         return "medium"
     return "high"
 
+def fair_portion(old_food, new_food, old_grams):
+    """How many grams of the new food make a fair comparison.
+
+    Normally the same weight: 300 g white rice -> 300 g brown rice.
+    If one food is weighed dry and the other cooked, the same number of
+    servings: 40 g cornflakes is 1.33 servings -> 1.33 x 250 g porridge.
+    Returns (grams, a note that explains the rule used).
+    """
+    if old_food["is_dry"] != new_food["is_dry"]:
+        servings = old_grams / old_food["serving_g"]
+        grams = round(servings * new_food["serving_g"], 1)
+        return grams, "Same number of servings, because one food is dry and the other is cooked."
+    return float(old_grams), "Same weight as the original food."
+
+
+def change_text(reduction_percent):
+    """Say "higher" when a swap makes the meal worse, not "-66.0% lower"."""
+    if reduction_percent < 0:
+        return str(abs(reduction_percent)) + "% HIGHER"
+    return str(reduction_percent) + "% lower"
+
 
 def calculate_item(food, grams):
     """GL for one food at one portion size."""

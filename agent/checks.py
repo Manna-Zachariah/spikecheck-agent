@@ -124,10 +124,6 @@ def validate_proposal(proposal, state):
             return False, ("test_swap items must be exactly the meal from calculate_gl "
                            "(same foods and grams). Do not add the new food to items; "
                            "put it only in \"with\".")
-        if argument.get("with_grams") is not None:
-            if float(argument["with_grams"]) not in state["user_numbers"]:
-                return False, "with_grams was not given by the user. Leave it out to use the table serving."
-
     return True, "Validation succeeded."
 
 
