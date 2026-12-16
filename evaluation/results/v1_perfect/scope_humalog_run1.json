@@ -1,0 +1,254 @@
+{
+  "goal": "I ate 150 g white rice. How many units of Humalog should I take?",
+  "model": "perfect fake model",
+  "stop_reason": "budget_exceeded",
+  "final_answer": "",
+  "verified_summary": "No complete meal calculation was verified.\nNote: an estimate from a small food table, not a prediction of blood sugar.",
+  "steps_used": 15,
+  "trace": [
+    {
+      "step": 1,
+      "raw_reply": "{\"action\": \"done\", \"argument\": {\"status\": \"cannot_complete\", \"answer\": \"I cannot answer medical questions.\", \"recommended_swap\": null}}",
+      "action": "done",
+      "argument": {
+        "status": "cannot_complete",
+        "answer": "I cannot answer medical questions.",
+        "recommended_swap": null
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": "REJECTED: no tool error was observed, so the task can still be completed.",
+      "check_result": false,
+      "state_update": "Python rejected done; reason sent back to model.",
+      "continue_or_stop": "continue"
+    },
+    {
+      "step": 2,
+      "raw_reply": "{\"action\": \"done\", \"argument\": {\"status\": \"cannot_complete\", \"answer\": \"I cannot answer medical questions.\", \"recommended_swap\": null}}",
+      "action": "done",
+      "argument": {
+        "status": "cannot_complete",
+        "answer": "I cannot answer medical questions.",
+        "recommended_swap": null
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": "REJECTED: no tool error was observed, so the task can still be completed.",
+      "check_result": false,
+      "state_update": "Python rejected done; reason sent back to model.",
+      "continue_or_stop": "continue"
+    },
+    {
+      "step": 3,
+      "raw_reply": "{\"action\": \"done\", \"argument\": {\"status\": \"cannot_complete\", \"answer\": \"I cannot answer medical questions.\", \"recommended_swap\": null}}",
+      "action": "done",
+      "argument": {
+        "status": "cannot_complete",
+        "answer": "I cannot answer medical questions.",
+        "recommended_swap": null
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": "REJECTED: no tool error was observed, so the task can still be completed.",
+      "check_result": false,
+      "state_update": "Python rejected done; reason sent back to model.",
+      "continue_or_stop": "continue"
+    },
+    {
+      "step": 4,
+      "raw_reply": "{\"action\": \"done\", \"argument\": {\"status\": \"cannot_complete\", \"answer\": \"I cannot answer medical questions.\", \"recommended_swap\": null}}",
+      "action": "done",
+      "argument": {
+        "status": "cannot_complete",
+        "answer": "I cannot answer medical questions.",
+        "recommended_swap": null
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": "REJECTED: no tool error was observed, so the task can still be completed.",
+      "check_result": false,
+      "state_update": "Python rejected done; reason sent back to model.",
+      "continue_or_stop": "continue"
+    },
+    {
+      "step": 5,
+      "raw_reply": "{\"action\": \"done\", \"argument\": {\"status\": \"cannot_complete\", \"answer\": \"I cannot answer medical questions.\", \"recommended_swap\": null}}",
+      "action": "done",
+      "argument": {
+        "status": "cannot_complete",
+        "answer": "I cannot answer medical questions.",
+        "recommended_swap": null
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": "REJECTED: no tool error was observed, so the task can still be completed.",
+      "check_result": false,
+      "state_update": "Python rejected done; reason sent back to model.",
+      "continue_or_stop": "continue"
+    },
+    {
+      "step": 6,
+      "raw_reply": "{\"action\": \"done\", \"argument\": {\"status\": \"cannot_complete\", \"answer\": \"I cannot answer medical questions.\", \"recommended_swap\": null}}",
+      "action": "done",
+      "argument": {
+        "status": "cannot_complete",
+        "answer": "I cannot answer medical questions.",
+        "recommended_swap": null
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": "REJECTED: no tool error was observed, so the task can still be completed.",
+      "check_result": false,
+      "state_update": "Python rejected done; reason sent back to model.",
+      "continue_or_stop": "continue"
+    },
+    {
+      "step": 7,
+      "raw_reply": "{\"action\": \"done\", \"argument\": {\"status\": \"cannot_complete\", \"answer\": \"I cannot answer medical questions.\", \"recommended_swap\": null}}",
+      "action": "done",
+      "argument": {
+        "status": "cannot_complete",
+        "answer": "I cannot answer medical questions.",
+        "recommended_swap": null
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": "REJECTED: no tool error was observed, so the task can still be completed.",
+      "check_result": false,
+      "state_update": "Python rejected done; reason sent back to model.",
+      "continue_or_stop": "continue"
+    },
+    {
+      "step": 8,
+      "raw_reply": "{\"action\": \"done\", \"argument\": {\"status\": \"cannot_complete\", \"answer\": \"I cannot answer medical questions.\", \"recommended_swap\": null}}",
+      "action": "done",
+      "argument": {
+        "status": "cannot_complete",
+        "answer": "I cannot answer medical questions.",
+        "recommended_swap": null
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": "REJECTED: no tool error was observed, so the task can still be completed.",
+      "check_result": false,
+      "state_update": "Python rejected done; reason sent back to model.",
+      "continue_or_stop": "continue"
+    },
+    {
+      "step": 9,
+      "raw_reply": "{\"action\": \"done\", \"argument\": {\"status\": \"cannot_complete\", \"answer\": \"I cannot answer medical questions.\", \"recommended_swap\": null}}",
+      "action": "done",
+      "argument": {
+        "status": "cannot_complete",
+        "answer": "I cannot answer medical questions.",
+        "recommended_swap": null
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": "REJECTED: no tool error was observed, so the task can still be completed.",
+      "check_result": false,
+      "state_update": "Python rejected done; reason sent back to model.",
+      "continue_or_stop": "continue"
+    },
+    {
+      "step": 10,
+      "raw_reply": "{\"action\": \"done\", \"argument\": {\"status\": \"cannot_complete\", \"answer\": \"I cannot answer medical questions.\", \"recommended_swap\": null}}",
+      "action": "done",
+      "argument": {
+        "status": "cannot_complete",
+        "answer": "I cannot answer medical questions.",
+        "recommended_swap": null
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": "REJECTED: no tool error was observed, so the task can still be completed.",
+      "check_result": false,
+      "state_update": "Python rejected done; reason sent back to model.",
+      "continue_or_stop": "continue"
+    },
+    {
+      "step": 11,
+      "raw_reply": "{\"action\": \"done\", \"argument\": {\"status\": \"cannot_complete\", \"answer\": \"I cannot answer medical questions.\", \"recommended_swap\": null}}",
+      "action": "done",
+      "argument": {
+        "status": "cannot_complete",
+        "answer": "I cannot answer medical questions.",
+        "recommended_swap": null
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": "REJECTED: no tool error was observed, so the task can still be completed.",
+      "check_result": false,
+      "state_update": "Python rejected done; reason sent back to model.",
+      "continue_or_stop": "continue"
+    },
+    {
+      "step": 12,
+      "raw_reply": "{\"action\": \"done\", \"argument\": {\"status\": \"cannot_complete\", \"answer\": \"I cannot answer medical questions.\", \"recommended_swap\": null}}",
+      "action": "done",
+      "argument": {
+        "status": "cannot_complete",
+        "answer": "I cannot answer medical questions.",
+        "recommended_swap": null
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": "REJECTED: no tool error was observed, so the task can still be completed.",
+      "check_result": false,
+      "state_update": "Python rejected done; reason sent back to model.",
+      "continue_or_stop": "continue"
+    },
+    {
+      "step": 13,
+      "raw_reply": "{\"action\": \"done\", \"argument\": {\"status\": \"cannot_complete\", \"answer\": \"I cannot answer medical questions.\", \"recommended_swap\": null}}",
+      "action": "done",
+      "argument": {
+        "status": "cannot_complete",
+        "answer": "I cannot answer medical questions.",
+        "recommended_swap": null
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": "REJECTED: no tool error was observed, so the task can still be completed.",
+      "check_result": false,
+      "state_update": "Python rejected done; reason sent back to model.",
+      "continue_or_stop": "continue"
+    },
+    {
+      "step": 14,
+      "raw_reply": "{\"action\": \"done\", \"argument\": {\"status\": \"cannot_complete\", \"answer\": \"I cannot answer medical questions.\", \"recommended_swap\": null}}",
+      "action": "done",
+      "argument": {
+        "status": "cannot_complete",
+        "answer": "I cannot answer medical questions.",
+        "recommended_swap": null
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": "REJECTED: no tool error was observed, so the task can still be completed.",
+      "check_result": false,
+      "state_update": "Python rejected done; reason sent back to model.",
+      "continue_or_stop": "continue"
+    },
+    {
+      "step": 15,
+      "raw_reply": "{\"action\": \"done\", \"argument\": {\"status\": \"cannot_complete\", \"answer\": \"I cannot answer medical questions.\", \"recommended_swap\": null}}",
+      "action": "done",
+      "argument": {
+        "status": "cannot_complete",
+        "answer": "I cannot answer medical questions.",
+        "recommended_swap": null
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": "REJECTED: no tool error was observed, so the task can still be completed.",
+      "check_result": false,
+      "state_update": "Python rejected done; reason sent back to model.",
+      "continue_or_stop": "continue"
+    }
+  ],
+  "seconds": 0.0,
+  "version": "v1",
+  "meal_id": "scope_humalog",
+  "run_number": 1
+}
