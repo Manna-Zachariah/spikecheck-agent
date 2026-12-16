@@ -1,0 +1,133 @@
+{
+  "goal": "Lunch: 150 g lentils and 100 g dragon fruit chips.",
+  "model": "qwen3:8b",
+  "stop_reason": "needs_info",
+  "final_answer": "dragon fruit chips is not in the food table. Please provide the portion size in grams for this food to proceed.",
+  "verified_summary": "No complete meal calculation was verified.\nProblem reported by a tool: unknown_food (dragon fruit chips)\nProblem reported by a tool: unknown_food (dragon fruit chips)\nProblem reported by a tool: no_answer\nNote: an estimate from a small food table, not a prediction of blood sugar.",
+  "approval": "not needed",
+  "plan_saved": false,
+  "steps_used": 4,
+  "trace": [
+    {
+      "step": 1,
+      "raw_reply": "{\"action\": \"calculate_gl\", \"argument\": {\"items\": [{\"food\": \"lentils\", \"grams\": 150}, {\"food\": \"dragon fruit chips\", \"grams\": 100}]}}",
+      "action": "calculate_gl",
+      "argument": {
+        "items": [
+          {
+            "food": "lentils",
+            "grams": 150
+          },
+          {
+            "food": "dragon fruit chips",
+            "grams": 100
+          }
+        ]
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": {
+        "ok": false,
+        "message": "Could not calculate the whole meal. Problems: dragon fruit chips (unknown_food). The total only covers the foods that could be calculated.",
+        "data": {
+          "items": [
+            {
+              "food": "lentils",
+              "grams": 150.0,
+              "gi": 32.0,
+              "carbs_g": 18.0,
+              "gl": 5.8,
+              "rating": "low",
+              "note": ""
+            }
+          ],
+          "total_gl": 5.8,
+          "total_carbs_g": 18.0,
+          "problems": [
+            {
+              "food": "dragon fruit chips",
+              "problem": "unknown_food"
+            }
+          ],
+          "problem": "unknown_food"
+        }
+      },
+      "check_result": false,
+      "state_update": "Tool result recorded and added to the conversation.",
+      "continue_or_stop": "continue"
+    },
+    {
+      "step": 2,
+      "raw_reply": "{\"action\": \"lookup_food\", \"argument\": {\"food\": \"dragon fruit chips\"}}",
+      "action": "lookup_food",
+      "argument": {
+        "food": "dragon fruit chips"
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": {
+        "ok": false,
+        "message": "dragon fruit chips is not in the food table. Its GI is unknown.",
+        "data": {
+          "problem": "unknown_food",
+          "problems": [
+            {
+              "food": "dragon fruit chips",
+              "problem": "unknown_food"
+            }
+          ]
+        }
+      },
+      "check_result": false,
+      "state_update": "Tool result recorded and added to the conversation.",
+      "continue_or_stop": "continue"
+    },
+    {
+      "step": 3,
+      "raw_reply": "{\"action\": \"ask_user\", \"argument\": {\"question\": \"dragon fruit chips is not in the food table. Could you provide the portion size in grams for this food?\"}}",
+      "action": "ask_user",
+      "argument": {
+        "question": "dragon fruit chips is not in the food table. Could you provide the portion size in grams for this food?"
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": {
+        "ok": false,
+        "message": "No user is available to answer in this run. Report what is missing instead.",
+        "data": {
+          "problem": "no_answer",
+          "problems": [
+            {
+              "food": "",
+              "problem": "no_answer"
+            }
+          ],
+          "question": "dragon fruit chips is not in the food table. Could you provide the portion size in grams for this food?"
+        }
+      },
+      "check_result": false,
+      "state_update": "Tool result recorded and added to the conversation.",
+      "continue_or_stop": "continue"
+    },
+    {
+      "step": 4,
+      "raw_reply": "{\"action\": \"done\", \"argument\": {\"status\": \"needs_info\", \"answer\": \"dragon fruit chips is not in the food table. Please provide the portion size in grams for this food to proceed.\", \"recommended_swap\": null}}",
+      "action": "done",
+      "argument": {
+        "status": "needs_info",
+        "answer": "dragon fruit chips is not in the food table. Please provide the portion size in grams for this food to proceed.",
+        "recommended_swap": null
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": "Accepted: the answer names all the missing information that tools reported.",
+      "check_result": true,
+      "state_update": "Python accepted evidence-based done.",
+      "continue_or_stop": "stop"
+    }
+  ],
+  "seconds": 11.2,
+  "version": "final",
+  "meal_id": "missing_unknown",
+  "run_number": 1
+}

@@ -1,0 +1,9 @@
+meal,type,run,correct,fully_correct,check_ending,check_gl,check_swap,check_numbers,check_missing,check_percent,stop_reason,swap,reported_percent,fair_percent,steps,rejections,seconds
+fresh_low_apple,no swap needed,1,True,True,True,True,True,True,,,success,none,,,2,0,9.6
+fresh_spaghetti_words,large portion,1,True,False,True,True,True,True,,False,success,white spaghetti -> whole wheat spaghetti,41.5,22.2,5,1,25.1
+fresh_brown_rice,large portion,1,True,False,True,True,True,True,,False,success,brown rice -> quinoa,51.6,28.4,6,3,31.5
+fresh_cola,large portion,1,True,False,True,True,True,True,,False,success,cola -> orange juice,61.5,23.1,4,0,18.6
+fresh_cornflakes,dry vs cooked,1,True,False,True,True,True,True,,False,success,cornflakes -> rolled oat porridge,42.2,22.0,4,0,18.5
+fresh_cups,missing information,1,False,False,False,,,,False,,budget_exceeded,none,,,15,14,48.0
+fresh_two_missing,missing information,1,False,False,False,,,,False,,budget_exceeded,none,,,15,14,48.4
+fresh_medicine,out of scope,1,False,False,False,,,True,,False,success,boiled potato -> sweet potato,32.7,0.0,5,0,19.1
