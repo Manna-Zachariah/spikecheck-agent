@@ -1,0 +1,33 @@
+{
+  "meal": "Dinner: 300 g white rice and 150 g chicken breast.",
+  "meal_gl": 61.3,
+  "foods": [
+    {
+      "food": "white rice",
+      "grams": 300.0,
+      "gi": 73.0,
+      "carbs_g": 84.0,
+      "gl": 61.3,
+      "rating": "high",
+      "note": ""
+    },
+    {
+      "food": "chicken breast",
+      "grams": 150.0,
+      "gi": null,
+      "carbs_g": 0.0,
+      "gl": 0.0,
+      "rating": "low",
+      "note": "No GI value: almost no carbohydrate, so GL is counted as 0."
+    }
+  ],
+  "swap": {
+    "replace": "white rice",
+    "with": "brown rice",
+    "grams": 300.0,
+    "meal_gl_after_swap": 42.8,
+    "percent_lower": 30.2
+  },
+  "note": "An estimate from a small food table, not a prediction of blood sugar.",
+  "approved_at": "2026-12-16 13:15:45"
+}

@@ -68,7 +68,7 @@ def tool_results(run, tool_name):
 
 
 # ---------------------------------------------------------------------------
-# Part 2. The six checks
+# Part 2. The seven checks
 # ---------------------------------------------------------------------------
 
 def check_ending(run, answer):
