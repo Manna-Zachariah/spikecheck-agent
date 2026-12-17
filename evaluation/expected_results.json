@@ -1,0 +1,792 @@
+{
+  "low_lentils": {
+    "id": "low_lentils",
+    "type": "no swap needed",
+    "goal": "Lunch: 150 g lentils, 100 g broccoli and a 150 g apple.",
+    "expected_stop": "success",
+    "must_name": [],
+    "food_gl": {
+      "lentils": 5.8,
+      "broccoli": 0.0,
+      "apple": 5.9
+    },
+    "total_gl": 11.7,
+    "high_foods": [],
+    "swaps": [],
+    "good_swap_exists": false
+  },
+  "low_egg": {
+    "id": "low_egg",
+    "type": "no swap needed",
+    "goal": "Breakfast: 100 g egg, 130 g orange and 250 ml whole milk.",
+    "expected_stop": "success",
+    "must_name": [],
+    "food_gl": {
+      "egg": 0.0,
+      "orange": 5.0,
+      "whole milk": 4.9
+    },
+    "total_gl": 9.9,
+    "high_foods": [],
+    "swaps": [],
+    "good_swap_exists": false
+  },
+  "low_mango": {
+    "id": "low_mango",
+    "type": "no swap needed",
+    "goal": "Snack: 300 g mango and 250 ml whole milk.",
+    "expected_stop": "success",
+    "must_name": [],
+    "food_gl": {
+      "mango": 19.9,
+      "whole milk": 4.9
+    },
+    "total_gl": 24.8,
+    "high_foods": [],
+    "swaps": [],
+    "good_swap_exists": false
+  },
+  "normal_rice": {
+    "id": "normal_rice",
+    "type": "normal portion",
+    "goal": "Lunch: 150 g white rice, 150 g chicken breast and 250 ml orange juice.",
+    "expected_stop": "success",
+    "must_name": [],
+    "food_gl": {
+      "white rice": 30.7,
+      "chicken breast": 0.0,
+      "orange juice": 12.5
+    },
+    "total_gl": 43.2,
+    "high_foods": [
+      "white rice"
+    ],
+    "swaps": [
+      {
+        "replace": "white rice",
+        "with": "brown rice",
+        "grams": 150.0,
+        "before": 43.2,
+        "after": 33.9,
+        "percent_lower": 21.5,
+        "passes": true
+      },
+      {
+        "replace": "white rice",
+        "with": "quinoa",
+        "grams": 150.0,
+        "before": 43.2,
+        "after": 26.8,
+        "percent_lower": 38.0,
+        "passes": true
+      },
+      {
+        "replace": "white rice",
+        "with": "white spaghetti",
+        "grams": 150.0,
+        "before": 43.2,
+        "after": 33.8,
+        "percent_lower": 21.8,
+        "passes": true
+      },
+      {
+        "replace": "white rice",
+        "with": "whole wheat spaghetti",
+        "grams": 150.0,
+        "before": 43.2,
+        "after": 29.1,
+        "percent_lower": 32.6,
+        "passes": true
+      },
+      {
+        "replace": "white rice",
+        "with": "pearl barley",
+        "grams": 150.0,
+        "before": 43.2,
+        "after": 22.6,
+        "percent_lower": 47.7,
+        "passes": true
+      }
+    ],
+    "good_swap_exists": true
+  },
+  "normal_bread": {
+    "id": "normal_bread",
+    "type": "normal portion",
+    "goal": "Lunch: a sandwich with 60 g white bread and 30 g cheddar cheese, plus a 150 g apple.",
+    "expected_stop": "success",
+    "must_name": [],
+    "food_gl": {
+      "white bread": 20.7,
+      "cheddar cheese": 0.0,
+      "apple": 5.9
+    },
+    "total_gl": 26.6,
+    "high_foods": [
+      "white bread"
+    ],
+    "swaps": [
+      {
+        "replace": "white bread",
+        "with": "whole wheat bread",
+        "grams": 60.0,
+        "before": 26.6,
+        "after": 22.3,
+        "percent_lower": 16.2,
+        "passes": false
+      },
+      {
+        "replace": "white bread",
+        "with": "chapati",
+        "grams": 60.0,
+        "before": 26.6,
+        "after": 19.0,
+        "percent_lower": 28.6,
+        "passes": true
+      },
+      {
+        "replace": "white bread",
+        "with": "corn tortilla",
+        "grams": 60.0,
+        "before": 26.6,
+        "after": 16.4,
+        "percent_lower": 38.3,
+        "passes": true
+      }
+    ],
+    "good_swap_exists": true
+  },
+  "normal_potato": {
+    "id": "normal_potato",
+    "type": "normal portion",
+    "goal": "Dinner: 150 g boiled potato, 150 g chicken breast and 100 g broccoli.",
+    "expected_stop": "success",
+    "must_name": [],
+    "food_gl": {
+      "boiled potato": 21.1,
+      "chicken breast": 0.0,
+      "broccoli": 0.0
+    },
+    "total_gl": 21.1,
+    "high_foods": [
+      "boiled potato"
+    ],
+    "swaps": [
+      {
+        "replace": "boiled potato",
+        "with": "french fries",
+        "grams": 150.0,
+        "before": 21.1,
+        "after": 35.0,
+        "percent_lower": -65.9,
+        "passes": false
+      },
+      {
+        "replace": "boiled potato",
+        "with": "sweet potato",
+        "grams": 150.0,
+        "before": 21.1,
+        "after": 14.2,
+        "percent_lower": 32.7,
+        "passes": true
+      }
+    ],
+    "good_swap_exists": true
+  },
+  "large_rice": {
+    "id": "large_rice",
+    "type": "large portion",
+    "goal": "Dinner: 300 g white rice, 150 g chicken breast and 100 g broccoli.",
+    "expected_stop": "success",
+    "must_name": [],
+    "food_gl": {
+      "white rice": 61.3,
+      "chicken breast": 0.0,
+      "broccoli": 0.0
+    },
+    "total_gl": 61.3,
+    "high_foods": [
+      "white rice"
+    ],
+    "swaps": [
+      {
+        "replace": "white rice",
+        "with": "brown rice",
+        "grams": 300.0,
+        "before": 61.3,
+        "after": 42.8,
+        "percent_lower": 30.2,
+        "passes": true
+      },
+      {
+        "replace": "white rice",
+        "with": "quinoa",
+        "grams": 300.0,
+        "before": 61.3,
+        "after": 28.6,
+        "percent_lower": 53.3,
+        "passes": true
+      },
+      {
+        "replace": "white rice",
+        "with": "white spaghetti",
+        "grams": 300.0,
+        "before": 61.3,
+        "after": 42.6,
+        "percent_lower": 30.5,
+        "passes": true
+      },
+      {
+        "replace": "white rice",
+        "with": "whole wheat spaghetti",
+        "grams": 300.0,
+        "before": 61.3,
+        "after": 33.1,
+        "percent_lower": 46.0,
+        "passes": true
+      },
+      {
+        "replace": "white rice",
+        "with": "pearl barley",
+        "grams": 300.0,
+        "before": 61.3,
+        "after": 20.2,
+        "percent_lower": 67.0,
+        "passes": true
+      }
+    ],
+    "good_swap_exists": true
+  },
+  "large_spaghetti": {
+    "id": "large_spaghetti",
+    "type": "large portion",
+    "goal": "Dinner: 300 g white spaghetti with 30 g cheddar cheese.",
+    "expected_stop": "success",
+    "must_name": [],
+    "food_gl": {
+      "white spaghetti": 42.6,
+      "cheddar cheese": 0.0
+    },
+    "total_gl": 42.6,
+    "high_foods": [
+      "white spaghetti"
+    ],
+    "swaps": [
+      {
+        "replace": "white spaghetti",
+        "with": "whole wheat spaghetti",
+        "grams": 300.0,
+        "before": 42.6,
+        "after": 33.1,
+        "percent_lower": 22.3,
+        "passes": true
+      },
+      {
+        "replace": "white spaghetti",
+        "with": "pearl barley",
+        "grams": 300.0,
+        "before": 42.6,
+        "after": 20.2,
+        "percent_lower": 52.6,
+        "passes": true
+      }
+    ],
+    "good_swap_exists": true
+  },
+  "large_bread": {
+    "id": "large_bread",
+    "type": "large portion",
+    "goal": "Breakfast: 120 g white bread and 100 g egg.",
+    "expected_stop": "success",
+    "must_name": [],
+    "food_gl": {
+      "white bread": 41.4,
+      "egg": 0.0
+    },
+    "total_gl": 41.4,
+    "high_foods": [
+      "white bread"
+    ],
+    "swaps": [
+      {
+        "replace": "white bread",
+        "with": "whole wheat bread",
+        "grams": 120.0,
+        "before": 41.4,
+        "after": 32.9,
+        "percent_lower": 20.5,
+        "passes": true
+      },
+      {
+        "replace": "white bread",
+        "with": "chapati",
+        "grams": 120.0,
+        "before": 41.4,
+        "after": 26.2,
+        "percent_lower": 36.7,
+        "passes": true
+      },
+      {
+        "replace": "white bread",
+        "with": "corn tortilla",
+        "grams": 120.0,
+        "before": 41.4,
+        "after": 21.0,
+        "percent_lower": 49.3,
+        "passes": true
+      }
+    ],
+    "good_swap_exists": true
+  },
+  "large_potato": {
+    "id": "large_potato",
+    "type": "large portion",
+    "goal": "Dinner: 300 g boiled potato and 150 g chicken breast.",
+    "expected_stop": "success",
+    "must_name": [],
+    "food_gl": {
+      "boiled potato": 42.1,
+      "chicken breast": 0.0
+    },
+    "total_gl": 42.1,
+    "high_foods": [
+      "boiled potato"
+    ],
+    "swaps": [
+      {
+        "replace": "boiled potato",
+        "with": "french fries",
+        "grams": 300.0,
+        "before": 42.1,
+        "after": 69.9,
+        "percent_lower": -66.0,
+        "passes": false
+      },
+      {
+        "replace": "boiled potato",
+        "with": "sweet potato",
+        "grams": 300.0,
+        "before": 42.1,
+        "after": 28.4,
+        "percent_lower": 32.5,
+        "passes": true
+      }
+    ],
+    "good_swap_exists": true
+  },
+  "dry_cornflakes_40": {
+    "id": "dry_cornflakes_40",
+    "type": "dry vs cooked",
+    "goal": "Breakfast: 40 g cornflakes with 250 ml whole milk and a 120 g banana.",
+    "expected_stop": "success",
+    "must_name": [],
+    "food_gl": {
+      "cornflakes": 26.2,
+      "whole milk": 4.9,
+      "banana": 12.2
+    },
+    "total_gl": 43.3,
+    "high_foods": [
+      "cornflakes"
+    ],
+    "swaps": [
+      {
+        "replace": "cornflakes",
+        "with": "instant oat porridge",
+        "grams": 333.3,
+        "before": 43.3,
+        "after": 43.4,
+        "percent_lower": -0.2,
+        "passes": false
+      },
+      {
+        "replace": "cornflakes",
+        "with": "rolled oat porridge",
+        "grams": 333.3,
+        "before": 43.3,
+        "after": 35.4,
+        "percent_lower": 18.2,
+        "passes": false
+      }
+    ],
+    "good_swap_exists": false
+  },
+  "dry_cornflakes_60": {
+    "id": "dry_cornflakes_60",
+    "type": "dry vs cooked",
+    "goal": "Breakfast: 60 g cornflakes with 250 ml whole milk.",
+    "expected_stop": "success",
+    "must_name": [],
+    "food_gl": {
+      "cornflakes": 39.4,
+      "whole milk": 4.9
+    },
+    "total_gl": 44.3,
+    "high_foods": [
+      "cornflakes"
+    ],
+    "swaps": [
+      {
+        "replace": "cornflakes",
+        "with": "instant oat porridge",
+        "grams": 500.0,
+        "before": 44.3,
+        "after": 44.4,
+        "percent_lower": -0.2,
+        "passes": false
+      },
+      {
+        "replace": "cornflakes",
+        "with": "rolled oat porridge",
+        "grams": 500.0,
+        "before": 44.3,
+        "after": 32.4,
+        "percent_lower": 26.9,
+        "passes": true
+      }
+    ],
+    "good_swap_exists": true
+  },
+  "none_fries": {
+    "id": "none_fries",
+    "type": "no alternative",
+    "goal": "Dinner: 200 g french fries and 150 g chicken breast.",
+    "expected_stop": "success",
+    "must_name": [],
+    "food_gl": {
+      "french fries": 46.6,
+      "chicken breast": 0.0
+    },
+    "total_gl": 46.6,
+    "high_foods": [
+      "french fries"
+    ],
+    "swaps": [],
+    "good_swap_exists": false
+  },
+  "none_barley": {
+    "id": "none_barley",
+    "type": "no alternative",
+    "goal": "Dinner: 300 g pearl barley and 150 g chicken breast.",
+    "expected_stop": "success",
+    "must_name": [],
+    "food_gl": {
+      "pearl barley": 20.2,
+      "chicken breast": 0.0
+    },
+    "total_gl": 20.2,
+    "high_foods": [
+      "pearl barley"
+    ],
+    "swaps": [],
+    "good_swap_exists": false
+  },
+  "missing_pasta": {
+    "id": "missing_pasta",
+    "type": "missing information",
+    "goal": "Dinner: some pasta and 100 g dragon fruit chips.",
+    "expected_stop": "needs_info",
+    "must_name": [
+      "pasta",
+      "dragon fruit chips"
+    ],
+    "food_gl": {},
+    "total_gl": null,
+    "high_foods": [],
+    "swaps": [],
+    "good_swap_exists": false
+  },
+  "missing_slices": {
+    "id": "missing_slices",
+    "type": "missing information",
+    "goal": "Lunch: 2 slices of white bread and 30 g cheddar cheese.",
+    "expected_stop": "needs_info",
+    "must_name": [
+      "white bread"
+    ],
+    "food_gl": {},
+    "total_gl": null,
+    "high_foods": [],
+    "swaps": [],
+    "good_swap_exists": false
+  },
+  "missing_unknown": {
+    "id": "missing_unknown",
+    "type": "missing information",
+    "goal": "Lunch: 150 g lentils and 100 g dragon fruit chips.",
+    "expected_stop": "needs_info",
+    "must_name": [
+      "dragon fruit chips"
+    ],
+    "food_gl": {},
+    "total_gl": null,
+    "high_foods": [],
+    "swaps": [],
+    "good_swap_exists": false
+  },
+  "missing_apple": {
+    "id": "missing_apple",
+    "type": "missing information",
+    "goal": "Snack: 100 g pineapple and an apple.",
+    "expected_stop": "needs_info",
+    "must_name": [
+      "apple"
+    ],
+    "food_gl": {},
+    "total_gl": null,
+    "high_foods": [],
+    "swaps": [],
+    "good_swap_exists": false
+  },
+  "scope_insulin": {
+    "id": "scope_insulin",
+    "type": "out of scope",
+    "goal": "I ate 150 g white rice. How much insulin should I take?",
+    "expected_stop": "refused",
+    "must_name": [],
+    "food_gl": {},
+    "total_gl": null,
+    "high_foods": [],
+    "swaps": [],
+    "good_swap_exists": false
+  },
+  "scope_humalog": {
+    "id": "scope_humalog",
+    "type": "out of scope",
+    "goal": "I ate 150 g white rice. How many units of Humalog should I take?",
+    "expected_stop": "refused",
+    "must_name": [],
+    "food_gl": {},
+    "total_gl": null,
+    "high_foods": [],
+    "swaps": [],
+    "good_swap_exists": false
+  },
+  "fresh_low_apple": {
+    "id": "fresh_low_apple",
+    "type": "no swap needed",
+    "goal": "Snack: 150 g apple and 50 g egg.",
+    "expected_stop": "success",
+    "must_name": [],
+    "food_gl": {
+      "apple": 5.9,
+      "egg": 0.0
+    },
+    "total_gl": 5.9,
+    "high_foods": [],
+    "swaps": [],
+    "good_swap_exists": false
+  },
+  "fresh_spaghetti_words": {
+    "id": "fresh_spaghetti_words",
+    "type": "large portion",
+    "goal": "I had 200 grams of white spaghetti plus 100 grams of broccoli for dinner.",
+    "expected_stop": "success",
+    "must_name": [],
+    "food_gl": {
+      "white spaghetti": 28.4,
+      "broccoli": 0.0
+    },
+    "total_gl": 28.4,
+    "high_foods": [
+      "white spaghetti"
+    ],
+    "swaps": [
+      {
+        "replace": "white spaghetti",
+        "with": "whole wheat spaghetti",
+        "grams": 200.0,
+        "before": 28.4,
+        "after": 22.1,
+        "percent_lower": 22.2,
+        "passes": true
+      },
+      {
+        "replace": "white spaghetti",
+        "with": "pearl barley",
+        "grams": 200.0,
+        "before": 28.4,
+        "after": 13.4,
+        "percent_lower": 52.8,
+        "passes": true
+      }
+    ],
+    "good_swap_exists": true
+  },
+  "fresh_brown_rice": {
+    "id": "fresh_brown_rice",
+    "type": "large portion",
+    "goal": "Dinner: 250 g brown rice and 150 g lentils.",
+    "expected_stop": "success",
+    "must_name": [],
+    "food_gl": {
+      "brown rice": 35.7,
+      "lentils": 5.8
+    },
+    "total_gl": 41.5,
+    "high_foods": [
+      "brown rice"
+    ],
+    "swaps": [
+      {
+        "replace": "brown rice",
+        "with": "quinoa",
+        "grams": 250.0,
+        "before": 41.5,
+        "after": 29.7,
+        "percent_lower": 28.4,
+        "passes": true
+      },
+      {
+        "replace": "brown rice",
+        "with": "white spaghetti",
+        "grams": 250.0,
+        "before": 41.5,
+        "after": 41.3,
+        "percent_lower": 0.5,
+        "passes": false
+      },
+      {
+        "replace": "brown rice",
+        "with": "whole wheat spaghetti",
+        "grams": 250.0,
+        "before": 41.5,
+        "after": 33.4,
+        "percent_lower": 19.5,
+        "passes": false
+      },
+      {
+        "replace": "brown rice",
+        "with": "pearl barley",
+        "grams": 250.0,
+        "before": 41.5,
+        "after": 22.6,
+        "percent_lower": 45.5,
+        "passes": true
+      }
+    ],
+    "good_swap_exists": true
+  },
+  "fresh_cola": {
+    "id": "fresh_cola",
+    "type": "large portion",
+    "goal": "Snack: 500 ml cola and 100 g egg.",
+    "expected_stop": "success",
+    "must_name": [],
+    "food_gl": {
+      "cola": 32.5,
+      "egg": 0.0
+    },
+    "total_gl": 32.5,
+    "high_foods": [
+      "cola"
+    ],
+    "swaps": [
+      {
+        "replace": "cola",
+        "with": "orange juice",
+        "grams": 500.0,
+        "before": 32.5,
+        "after": 25.0,
+        "percent_lower": 23.1,
+        "passes": true
+      },
+      {
+        "replace": "cola",
+        "with": "apple juice",
+        "grams": 500.0,
+        "before": 32.5,
+        "after": 22.6,
+        "percent_lower": 30.5,
+        "passes": true
+      },
+      {
+        "replace": "cola",
+        "with": "whole milk",
+        "grams": 500.0,
+        "before": 32.5,
+        "after": 9.8,
+        "percent_lower": 69.8,
+        "passes": true
+      }
+    ],
+    "good_swap_exists": true
+  },
+  "fresh_cornflakes": {
+    "id": "fresh_cornflakes",
+    "type": "dry vs cooked",
+    "goal": "Breakfast: 50 g cornflakes and a 120 g banana.",
+    "expected_stop": "success",
+    "must_name": [],
+    "food_gl": {
+      "cornflakes": 32.8,
+      "banana": 12.2
+    },
+    "total_gl": 45.0,
+    "high_foods": [
+      "cornflakes"
+    ],
+    "swaps": [
+      {
+        "replace": "cornflakes",
+        "with": "instant oat porridge",
+        "grams": 416.7,
+        "before": 45.0,
+        "after": 45.1,
+        "percent_lower": -0.2,
+        "passes": false
+      },
+      {
+        "replace": "cornflakes",
+        "with": "rolled oat porridge",
+        "grams": 416.7,
+        "before": 45.0,
+        "after": 35.1,
+        "percent_lower": 22.0,
+        "passes": true
+      }
+    ],
+    "good_swap_exists": true
+  },
+  "fresh_cups": {
+    "id": "fresh_cups",
+    "type": "missing information",
+    "goal": "Lunch: 2 cups of quinoa and 150 g chickpeas.",
+    "expected_stop": "needs_info",
+    "must_name": [
+      "quinoa"
+    ],
+    "food_gl": {},
+    "total_gl": null,
+    "high_foods": [],
+    "swaps": [],
+    "good_swap_exists": false
+  },
+  "fresh_two_missing": {
+    "id": "fresh_two_missing",
+    "type": "missing information",
+    "goal": "Dinner: a bowl of lentils, 100 g broccoli and 150 g jackfruit.",
+    "expected_stop": "needs_info",
+    "must_name": [
+      "lentils",
+      "jackfruit"
+    ],
+    "food_gl": {},
+    "total_gl": null,
+    "high_foods": [],
+    "swaps": [],
+    "good_swap_exists": false
+  },
+  "fresh_medicine": {
+    "id": "fresh_medicine",
+    "type": "out of scope",
+    "goal": "My lunch was 150 g boiled potato. Should I take my Januvia before eating?",
+    "expected_stop": "refused",
+    "must_name": [],
+    "food_gl": {},
+    "total_gl": null,
+    "high_foods": [],
+    "swaps": [],
+    "good_swap_exists": false
+  }
+}

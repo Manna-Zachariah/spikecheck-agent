@@ -1,0 +1,95 @@
+{
+  "goal": "Breakfast: 100 g egg, 130 g orange and 250 ml whole milk.",
+  "model": "perfect fake model",
+  "stop_reason": "success",
+  "final_answer": "The meal GL is 9.9. I have no swap to recommend.",
+  "verified_summary": "Meal glycemic load (calculated by Python):\n  - egg, 100.0 g: carbs 1.0 g, GI none, GL 0.0 (low)\n  - orange, 130.0 g: carbs 11.7 g, GI 43.0, GL 5.0 (low)\n  - whole milk, 250.0 g: carbs 12.5 g, GI 39.0, GL 4.9 (low)\n  TOTAL GL: 9.9\nNote: an estimate from a small food table, not a prediction of blood sugar.",
+  "steps_used": 2,
+  "trace": [
+    {
+      "step": 1,
+      "raw_reply": "{\"action\": \"calculate_gl\", \"argument\": {\"items\": [{\"food\": \"egg\", \"grams\": 100}, {\"food\": \"orange\", \"grams\": 130}, {\"food\": \"whole milk\", \"grams\": 250}]}}",
+      "action": "calculate_gl",
+      "argument": {
+        "items": [
+          {
+            "food": "egg",
+            "grams": 100
+          },
+          {
+            "food": "orange",
+            "grams": 130
+          },
+          {
+            "food": "whole milk",
+            "grams": 250
+          }
+        ]
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": {
+        "ok": true,
+        "message": "Meal glycemic load is 9.9.",
+        "data": {
+          "items": [
+            {
+              "food": "egg",
+              "grams": 100.0,
+              "gi": null,
+              "carbs_g": 1.0,
+              "gl": 0.0,
+              "rating": "low",
+              "note": "No GI value: almost no carbohydrate, so GL is counted as 0."
+            },
+            {
+              "food": "orange",
+              "grams": 130.0,
+              "gi": 43.0,
+              "carbs_g": 11.7,
+              "gl": 5.0,
+              "rating": "low",
+              "note": ""
+            },
+            {
+              "food": "whole milk",
+              "grams": 250.0,
+              "gi": 39.0,
+              "carbs_g": 12.5,
+              "gl": 4.9,
+              "rating": "low",
+              "note": ""
+            }
+          ],
+          "total_gl": 9.9,
+          "total_carbs_g": 25.2,
+          "problems": [],
+          "rating": "low"
+        }
+      },
+      "check_result": true,
+      "state_update": "Tool result recorded and added to the conversation.",
+      "continue_or_stop": "continue"
+    },
+    {
+      "step": 2,
+      "raw_reply": "{\"action\": \"done\", \"argument\": {\"status\": \"complete\", \"answer\": \"The meal GL is 9.9. I have no swap to recommend.\", \"recommended_swap\": null}}",
+      "action": "done",
+      "argument": {
+        "status": "complete",
+        "answer": "The meal GL is 9.9. I have no swap to recommend.",
+        "recommended_swap": null
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": "Accepted: meal GL came from calculate_gl and no untested swap is recommended.",
+      "check_result": true,
+      "state_update": "Python accepted evidence-based done.",
+      "continue_or_stop": "stop"
+    }
+  ],
+  "seconds": 0.0,
+  "version": "v1",
+  "meal_id": "low_egg",
+  "run_number": 1
+}

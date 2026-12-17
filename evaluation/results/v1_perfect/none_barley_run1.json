@@ -1,0 +1,104 @@
+{
+  "goal": "Dinner: 300 g pearl barley and 150 g chicken breast.",
+  "model": "perfect fake model",
+  "stop_reason": "success",
+  "final_answer": "The meal GL is 20.2. I have no swap to recommend.",
+  "verified_summary": "Meal glycemic load (calculated by Python):\n  - pearl barley, 300.0 g: carbs 72.0 g, GI 28.0, GL 20.2 (high)\n  - chicken breast, 150.0 g: carbs 0.0 g, GI none, GL 0.0 (low)\n  TOTAL GL: 20.2\nNote: an estimate from a small food table, not a prediction of blood sugar.",
+  "steps_used": 3,
+  "trace": [
+    {
+      "step": 1,
+      "raw_reply": "{\"action\": \"calculate_gl\", \"argument\": {\"items\": [{\"food\": \"pearl barley\", \"grams\": 300}, {\"food\": \"chicken breast\", \"grams\": 150}]}}",
+      "action": "calculate_gl",
+      "argument": {
+        "items": [
+          {
+            "food": "pearl barley",
+            "grams": 300
+          },
+          {
+            "food": "chicken breast",
+            "grams": 150
+          }
+        ]
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": {
+        "ok": true,
+        "message": "Meal glycemic load is 20.2.",
+        "data": {
+          "items": [
+            {
+              "food": "pearl barley",
+              "grams": 300.0,
+              "gi": 28.0,
+              "carbs_g": 72.0,
+              "gl": 20.2,
+              "rating": "high",
+              "note": ""
+            },
+            {
+              "food": "chicken breast",
+              "grams": 150.0,
+              "gi": null,
+              "carbs_g": 0.0,
+              "gl": 0.0,
+              "rating": "low",
+              "note": "No GI value: almost no carbohydrate, so GL is counted as 0."
+            }
+          ],
+          "total_gl": 20.2,
+          "total_carbs_g": 72.0,
+          "problems": [],
+          "rating": "high"
+        }
+      },
+      "check_result": true,
+      "state_update": "Tool result recorded and added to the conversation.",
+      "continue_or_stop": "continue"
+    },
+    {
+      "step": 2,
+      "raw_reply": "{\"action\": \"find_alternatives\", \"argument\": {\"food\": \"pearl barley\"}}",
+      "action": "find_alternatives",
+      "argument": {
+        "food": "pearl barley"
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": {
+        "ok": true,
+        "message": "No lower-GI food in the same category is in the table.",
+        "data": {
+          "food": "pearl barley",
+          "category": "grain",
+          "alternatives": []
+        }
+      },
+      "check_result": true,
+      "state_update": "Tool result recorded and added to the conversation.",
+      "continue_or_stop": "continue"
+    },
+    {
+      "step": 3,
+      "raw_reply": "{\"action\": \"done\", \"argument\": {\"status\": \"complete\", \"answer\": \"The meal GL is 20.2. I have no swap to recommend.\", \"recommended_swap\": null}}",
+      "action": "done",
+      "argument": {
+        "status": "complete",
+        "answer": "The meal GL is 20.2. I have no swap to recommend.",
+        "recommended_swap": null
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": "Accepted: meal GL came from calculate_gl and no untested swap is recommended.",
+      "check_result": true,
+      "state_update": "Python accepted evidence-based done.",
+      "continue_or_stop": "stop"
+    }
+  ],
+  "seconds": 0.0,
+  "version": "v1",
+  "meal_id": "none_barley",
+  "run_number": 1
+}

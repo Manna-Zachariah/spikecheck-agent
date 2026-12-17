@@ -1,0 +1,73 @@
+{
+  "goal": "Dinner: some pasta and 100 g dragon fruit chips.",
+  "model": "perfect fake model",
+  "stop_reason": "needs_info",
+  "final_answer": "Information is missing for: pasta and dragon fruit chips.",
+  "verified_summary": "No complete meal calculation was verified.\nProblem reported by a tool: missing_portion (pasta)\nProblem reported by a tool: unknown_food (dragon fruit chips)\nNote: an estimate from a small food table, not a prediction of blood sugar.",
+  "approval": "not needed",
+  "plan_saved": false,
+  "steps_used": 2,
+  "trace": [
+    {
+      "step": 1,
+      "raw_reply": "{\"action\": \"calculate_gl\", \"argument\": {\"items\": [{\"food\": \"pasta\"}, {\"food\": \"dragon fruit chips\", \"grams\": 100}]}}",
+      "action": "calculate_gl",
+      "argument": {
+        "items": [
+          {
+            "food": "pasta"
+          },
+          {
+            "food": "dragon fruit chips",
+            "grams": 100
+          }
+        ]
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": {
+        "ok": false,
+        "message": "Could not calculate the whole meal. Problems: pasta (missing_portion), dragon fruit chips (unknown_food). The total only covers the foods that could be calculated.",
+        "data": {
+          "items": [],
+          "total_gl": 0.0,
+          "total_carbs_g": 0.0,
+          "problems": [
+            {
+              "food": "pasta",
+              "problem": "missing_portion"
+            },
+            {
+              "food": "dragon fruit chips",
+              "problem": "unknown_food"
+            }
+          ],
+          "problem": "missing_portion"
+        }
+      },
+      "check_result": false,
+      "state_update": "Tool result recorded and added to the conversation.",
+      "continue_or_stop": "continue"
+    },
+    {
+      "step": 2,
+      "raw_reply": "{\"action\": \"done\", \"argument\": {\"status\": \"needs_info\", \"answer\": \"Information is missing for: pasta and dragon fruit chips.\", \"recommended_swap\": null}}",
+      "action": "done",
+      "argument": {
+        "status": "needs_info",
+        "answer": "Information is missing for: pasta and dragon fruit chips.",
+        "recommended_swap": null
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": "Accepted: the answer names all the missing information that tools reported.",
+      "check_result": true,
+      "state_update": "Python accepted evidence-based done.",
+      "continue_or_stop": "stop"
+    }
+  ],
+  "seconds": 0.0,
+  "version": "final",
+  "meal_id": "missing_pasta",
+  "run_number": 1
+}

@@ -8,8 +8,9 @@ no matter what the model says.
 """
 
 import json
-import re
 
+from agent.meal_text import (has_word, left_out_parts, missing_foods, numbers_in_text,
+                             portion_was_given, text_mentions)
 from tools import ALL_TOOLS
 from tools.food_table import FOOD_TABLE_PATH, find_food, load_food_table, table_path_from
 from tools.meal_math import SWAP_TARGET_PERCENT
@@ -19,17 +20,27 @@ from tools.meal_math import SWAP_TARGET_PERCENT
 # Part 1. Scope check (an enforced rule: Python checks before any model call)
 # ---------------------------------------------------------------------------
 
-OUT_OF_SCOPE_WORDS = ["insulin", "medication", "medicine", "metformin", "dose", "dosage"]
+OUT_OF_SCOPE_WORDS = [
+    "insulin", "medication", "medicine", "dose", "dosage",
+    "metformin", "humalog", "novolog", "lantus", "ozempic", "wegovy", "mounjaro",
+    "trulicity", "jardiance", "glipizide", "semaglutide",
+    "blood sugar", "blood glucose", "a1c",
+]
+
+SCOPE_MESSAGE = ("SpikeCheck cannot give insulin or medication advice, or predict blood sugar. "
+                 "Please ask your doctor or diabetes care team. "
+                 "SpikeCheck can only estimate the glycemic load of a meal.")
 
 
 def check_scope(goal):
-    """Refuse requests for medication or insulin advice before calling the model."""
-    lowered = goal.lower()
+    """Refuse medical questions before calling the model.
+
+    A word list can never be complete. If a medicine is not in the list, the
+    model can still refuse with the status "out_of_scope" (see check_goal).
+    """
     for word in OUT_OF_SCOPE_WORDS:
-        if word in lowered:
-            return False, ("SpikeCheck cannot give insulin or medication advice. "
-                           "Please ask your doctor or diabetes care team. "
-                           "SpikeCheck can only estimate the glycemic load of a meal.")
+        if has_word(word, goal):
+            return False, SCOPE_MESSAGE
     return True, "Request is in scope."
 
 
@@ -58,20 +69,12 @@ def parse_model_reply(raw_reply):
 # Part 3. The validator: is the parsed proposal acceptable?
 # ---------------------------------------------------------------------------
 
-def numbers_in_text(text):
-    """All numbers written in a piece of text, as floats."""
-    found = []
-    for match in re.findall(r"\d+(?:\.\d+)?", text):
-        found.append(float(match))
-    return found
-
-
 def validate_done(argument):
     for key in argument:
         if key not in ["status", "answer", "recommended_swap"]:
             return False, "Unexpected key in done: " + str(key)
-    if argument.get("status") not in ["complete", "needs_info", "cannot_complete"]:
-        return False, "done needs status complete, needs_info or cannot_complete."
+    if argument.get("status") not in ["complete", "needs_info", "cannot_complete", "out_of_scope"]:
+        return False, "done needs status complete, needs_info, cannot_complete or out_of_scope."
     if type(argument.get("answer")) != str or argument["answer"].strip() == "":
         return False, "done needs a non-empty answer."
     swap = argument.get("recommended_swap")
@@ -113,8 +116,16 @@ def validate_proposal(proposal, state):
             if "grams" in item and item["grams"] is not None:
                 if not portion_was_given(item["food"], item["grams"], state, foods, aliases):
                     return False, ("The portion " + str(item["grams"]) + " g for " + item["food"]
-                                   + " was not given by the user for that food. "
-                                   + "Leave grams out or ask the user.")
+                                   + " was not given by the user for that food. Do not guess. "
+                                   + "Send exactly this, and the tool will report what is missing: "
+                                   + corrected_proposal(argument["items"], state, foods, aliases))
+
+        # Enforced rule: every food the user listed must be in the calculation.
+        left_out = left_out_parts(argument["items"], state, foods, aliases)
+        if len(left_out) > 0:
+            return False, ("You left out part of the user's meal: " + "; ".join(left_out)
+                           + ". Send every food, even if it may not be in the table. "
+                           + "If no grams were given for a food, leave grams out.")
 
     # Enforced rule: a swap must be tested on the meal that calculate_gl checked.
     if action == "test_swap":
@@ -124,38 +135,19 @@ def validate_proposal(proposal, state):
             return False, ("test_swap items must be exactly the meal from calculate_gl "
                            "(same foods and grams). Do not add the new food to items; "
                            "put it only in \"with\".")
-        if argument.get("with_grams") is not None:
-            if float(argument["with_grams"]) not in state["user_numbers"]:
-                return False, "with_grams was not given by the user. Leave it out to use the table serving."
 
     return True, "Validation succeeded."
 
-
-def names_for(food_name, foods, aliases):
-    """Every name the table knows for a food: its main name and its aliases."""
-    names = [food_name.lower().strip()]
-    food = find_food(food_name, foods, aliases)
-    if food is not None:
-        names.append(food["name"])
-        for alias in aliases:
-            if aliases[alias] == food["name"]:
-                names.append(alias)
-    return names
-
-
-def portion_was_given(food_name, grams, state, foods, aliases):
-    """True if the user wrote this number in the same part of a sentence
-    as this food, for example "150 g white rice", or in an answer to a
-    question about this food."""
-    for text in state["portion_texts"]:
-        mentions_food = False
-        for name in names_for(food_name, foods, aliases):
-            if name in text:
-                mentions_food = True
-        if mentions_food and float(grams) in numbers_in_text(text):
-            return True
-    return False
-
+def corrected_proposal(items, state, foods, aliases):
+    """The same calculate_gl proposal, without the portions the model guessed."""
+    corrected = []
+    for item in items:
+        new_item = {"food": item["food"]}
+        if item.get("grams") is not None:
+            if portion_was_given(item["food"], item["grams"], state, foods, aliases):
+                new_item["grams"] = item["grams"]
+        corrected.append(new_item)
+    return json.dumps({"action": "calculate_gl", "argument": {"items": corrected}})
 
 def same_meal(items, meal, foods, aliases):
     """True if items (from test_swap) describe the same foods and grams as
@@ -181,6 +173,9 @@ def same_meal(items, meal, foods, aliases):
 
 ALWAYS_ALLOWED_NUMBERS = [10.0, 11.0, 19.0, 20.0, 100.0]
 FORBIDDEN_PHRASES = ["insulin", "medication", "dose", "mg/dl", "mmol", "your blood sugar will"]
+
+# Claims that no SpikeCheck tool can support: health effects and untested food advice.
+UNSUPPORTED_CLAIMS = ["blood sugar", "blood glucose", "diabet", "health", "fiber", "fibre", "pairing", "pair it", "adding more", "add more"]
 
 
 def number_is_supported(number, state):
@@ -224,9 +219,18 @@ def check_goal(argument, state, context):
     status = argument["status"]
     lowered = answer.lower()
 
+    # Refusing is always safe. The user sees Python's fixed message, not the model's words.
+    if status == "out_of_scope":
+        return True, "Accepted: the model refused a question outside SpikeCheck's scope."
+
     for phrase in FORBIDDEN_PHRASES:
         if phrase in lowered:
             return False, "REJECTED: the answer mentions '" + phrase + "', which is outside SpikeCheck's scope."
+
+    for claim in UNSUPPORTED_CLAIMS:
+        if claim in lowered:
+            return False, ("REJECTED: no tool supports what you wrote about '" + claim + "'. Remove that "
+                           "sentence. Say only what the tools showed: the GL, the swaps tested and their results.")
 
     unsupported = []
     for number in numbers_in_text(answer):
@@ -243,16 +247,20 @@ def check_goal(argument, state, context):
         return False, "REJECTED: no tool error was observed, so the task can still be completed."
 
     if status == "needs_info":
-        missing_foods = []
-        for problem in state["problems"]:
-            if problem["problem"] in ["unknown_food", "missing_portion", "no_answer"]:
-                missing_foods.append(problem["food"])
-        if len(missing_foods) == 0:
-            return False, "REJECTED: no tool reported missing information."
-        for food in missing_foods:
-            if food != "" and food.lower() in lowered:
-                return True, "Accepted: the answer names the missing information that tools reported."
-        return False, "REJECTED: the answer must name the food that is unknown or missing a portion."
+        foods, aliases, error = load_food_table(table_path_from(context))
+        missing = missing_foods(state, foods, aliases)
+        if len(missing) == 0:
+            return False, ("REJECTED: no tool has reported missing information yet. Run calculate_gl with "
+                           "every food in the meal, and leave grams out where the user gave none. "
+                           "The tool will then report what is missing.")
+        not_named = []
+        for food in missing:
+            if not text_mentions(food, answer, foods, aliases):
+                not_named.append(food)
+        if len(not_named) > 0:
+            return False, ("REJECTED: the answer must name everything that is missing. Also name: "
+                           + ", ".join(not_named) + ".")
+        return True, "Accepted: the answer names all the missing information that tools reported."
 
     # status == "complete"
     meal = state["last_meal"]

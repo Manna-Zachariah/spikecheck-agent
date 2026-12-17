@@ -1,0 +1,195 @@
+{
+  "goal": "I had 200 grams of white spaghetti plus 100 grams of broccoli for dinner.",
+  "model": "qwen3:8b",
+  "stop_reason": "success",
+  "final_answer": "Your meal has a high glycemic load. Swapping white spaghetti with whole wheat spaghetti reduces the GL by 22.2%, meeting the target reduction of 20%.",
+  "verified_summary": "Meal glycemic load (calculated by Python):\n  - white spaghetti, 200.0 g: carbs 58.0 g, GI 49.0, GL 28.4 (high)\n  - broccoli, 100.0 g: carbs 4.0 g, GI none, GL 0.0 (low)\n  TOTAL GL: 28.4\nSwap tested: white spaghetti -> whole wheat spaghetti (200.0 g): 28.4 -> 22.1, 22.2% lower, PASSED\nNote: an estimate from a small food table, not a prediction of blood sugar.",
+  "approval": "waiting",
+  "plan_saved": false,
+  "steps_used": 5,
+  "trace": [
+    {
+      "step": 1,
+      "raw_reply": "{\"action\": \"calculate_gl\", \"argument\": {\"items\": [{\"food\": \"white spaghetti\", \"grams\": 200}, {\"food\": \"broccoli\", \"grams\": 100}]}}",
+      "action": "calculate_gl",
+      "argument": {
+        "items": [
+          {
+            "food": "white spaghetti",
+            "grams": 200
+          },
+          {
+            "food": "broccoli",
+            "grams": 100
+          }
+        ]
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": {
+        "ok": true,
+        "message": "Meal glycemic load is 28.4.",
+        "data": {
+          "items": [
+            {
+              "food": "white spaghetti",
+              "grams": 200.0,
+              "gi": 49.0,
+              "carbs_g": 58.0,
+              "gl": 28.4,
+              "rating": "high",
+              "note": ""
+            },
+            {
+              "food": "broccoli",
+              "grams": 100.0,
+              "gi": null,
+              "carbs_g": 4.0,
+              "gl": 0.0,
+              "rating": "low",
+              "note": "No GI value: almost no carbohydrate, so GL is counted as 0."
+            }
+          ],
+          "total_gl": 28.4,
+          "total_carbs_g": 62.0,
+          "problems": [],
+          "rating": "high"
+        }
+      },
+      "check_result": true,
+      "state_update": "Tool result recorded and added to the conversation.",
+      "continue_or_stop": "continue"
+    },
+    {
+      "step": 2,
+      "raw_reply": "{\"action\": \"find_alternatives\", \"argument\": {\"food\": \"white spaghetti\"}}",
+      "action": "find_alternatives",
+      "argument": {
+        "food": "white spaghetti"
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": {
+        "ok": true,
+        "message": "Found 2 lower-GI alternatives, closest first.",
+        "data": {
+          "food": "white spaghetti",
+          "category": "grain",
+          "alternatives": [
+            {
+              "food": "whole wheat spaghetti",
+              "gi": 48.0,
+              "carbs_per_100g": 23.0,
+              "serving_g": 150.0
+            },
+            {
+              "food": "pearl barley",
+              "gi": 28.0,
+              "carbs_per_100g": 24.0,
+              "serving_g": 150.0
+            }
+          ]
+        }
+      },
+      "check_result": true,
+      "state_update": "Tool result recorded and added to the conversation.",
+      "continue_or_stop": "continue"
+    },
+    {
+      "step": 3,
+      "raw_reply": "{\"action\": \"test_swap\", \"argument\": {\"items\": [{\"food\": \"white spaghetti\", \"grams\": 200}, {\"food\": \"broccoli\", \"grams\": 10, \"gi\": null, \"carbs_g\": 4.0, \"gl\": 0.0, \"rating\": \"low\", \"note\": \"No GI value: almost no carbohydrate, so GL is counted as 0.\"}], \"replace\": \"white spaghetti\", \"with\": \"whole wheat spaghetti\"}}",
+      "action": "test_swap",
+      "argument": {
+        "items": [
+          {
+            "food": "white spaghetti",
+            "grams": 200
+          },
+          {
+            "food": "broccoli",
+            "grams": 10,
+            "gi": null,
+            "carbs_g": 4.0,
+            "gl": 0.0,
+            "rating": "low",
+            "note": "No GI value: almost no carbohydrate, so GL is counted as 0."
+          }
+        ],
+        "replace": "white spaghetti",
+        "with": "whole wheat spaghetti"
+      },
+      "parse_ok": true,
+      "validation_ok": false,
+      "observation": "VALIDATION ERROR: Unexpected key in item: gi",
+      "check_result": null,
+      "state_update": "Invalid proposal sent back to model.",
+      "continue_or_stop": "continue"
+    },
+    {
+      "step": 4,
+      "raw_reply": "{\"action\": \"test_swap\", \"argument\": {\"items\": [{\"food\": \"white spaghetti\", \"grams\": 200}, {\"food\": \"broccoli\", \"grams\": 100}], \"replace\": \"white spaghetti\", \"with\": \"whole wheat spaghetti\"}}",
+      "action": "test_swap",
+      "argument": {
+        "items": [
+          {
+            "food": "white spaghetti",
+            "grams": 200
+          },
+          {
+            "food": "broccoli",
+            "grams": 100
+          }
+        ],
+        "replace": "white spaghetti",
+        "with": "whole wheat spaghetti"
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": {
+        "ok": true,
+        "message": "Swap PASSED. whole wheat spaghetti at 200.0 g: meal GL goes from 28.4 to 22.1 (22.2% lower, target 20% lower).",
+        "data": {
+          "replace": "white spaghetti",
+          "with": "whole wheat spaghetti",
+          "with_grams": 200.0,
+          "grams_note": "Same weight as the original food.",
+          "before_total_gl": 28.4,
+          "after_total_gl": 22.1,
+          "reduction": 6.3,
+          "reduction_percent": 22.2,
+          "target_percent": 20,
+          "passed": true,
+          "new_item_gl": 22.1,
+          "new_item_rating": "high",
+          "new_item_is_low": false
+        }
+      },
+      "check_result": true,
+      "state_update": "Tool result recorded and added to the conversation.",
+      "continue_or_stop": "continue"
+    },
+    {
+      "step": 5,
+      "raw_reply": "{\"action\": \"done\", \"argument\": {\"status\": \"complete\", \"answer\": \"Your meal has a high glycemic load. Swapping white spaghetti with whole wheat spaghetti reduces the GL by 22.2%, meeting the target reduction of 20%.\", \"recommended_swap\": {\"replace\": \"white spaghetti\", \"with\": \"whole wheat spaghetti\"}}}",
+      "action": "done",
+      "argument": {
+        "status": "complete",
+        "answer": "Your meal has a high glycemic load. Swapping white spaghetti with whole wheat spaghetti reduces the GL by 22.2%, meeting the target reduction of 20%.",
+        "recommended_swap": {
+          "replace": "white spaghetti",
+          "with": "whole wheat spaghetti"
+        }
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": "Accepted: meal GL came from calculate_gl and the recommended swap passed test_swap (22.2% lower).",
+      "check_result": true,
+      "state_update": "Python accepted evidence-based done.",
+      "continue_or_stop": "stop"
+    }
+  ],
+  "seconds": 26.6,
+  "version": "final",
+  "meal_id": "fresh_spaghetti_words",
+  "run_number": 1
+}

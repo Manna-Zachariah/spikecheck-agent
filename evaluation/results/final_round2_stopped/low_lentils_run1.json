@@ -1,0 +1,97 @@
+{
+  "goal": "Lunch: 150 g lentils, 100 g broccoli and a 150 g apple.",
+  "model": "qwen3:8b",
+  "stop_reason": "success",
+  "final_answer": "The meal has a glycemic load of 11.7, which is considered medium. All foods in the meal are rated low in glycemic load. No swap is needed.",
+  "verified_summary": "Meal glycemic load (calculated by Python):\n  - lentils, 150.0 g: carbs 18.0 g, GI 32.0, GL 5.8 (low)\n  - broccoli, 100.0 g: carbs 4.0 g, GI none, GL 0.0 (low)\n  - apple, 150.0 g: carbs 16.5 g, GI 36.0, GL 5.9 (low)\n  TOTAL GL: 11.7\nNote: an estimate from a small food table, not a prediction of blood sugar.",
+  "approval": "waiting",
+  "plan_saved": false,
+  "steps_used": 2,
+  "trace": [
+    {
+      "step": 1,
+      "raw_reply": "{\"action\": \"calculate_gl\", \"argument\": {\"items\": [{\"food\": \"lentils\", \"grams\": 150}, {\"food\": \"broccoli\", \"grams\": 100}, {\"food\": \"apple\", \"grams\": 150}]}}",
+      "action": "calculate_gl",
+      "argument": {
+        "items": [
+          {
+            "food": "lentils",
+            "grams": 150
+          },
+          {
+            "food": "broccoli",
+            "grams": 100
+          },
+          {
+            "food": "apple",
+            "grams": 150
+          }
+        ]
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": {
+        "ok": true,
+        "message": "Meal glycemic load is 11.7.",
+        "data": {
+          "items": [
+            {
+              "food": "lentils",
+              "grams": 150.0,
+              "gi": 32.0,
+              "carbs_g": 18.0,
+              "gl": 5.8,
+              "rating": "low",
+              "note": ""
+            },
+            {
+              "food": "broccoli",
+              "grams": 100.0,
+              "gi": null,
+              "carbs_g": 4.0,
+              "gl": 0.0,
+              "rating": "low",
+              "note": "No GI value: almost no carbohydrate, so GL is counted as 0."
+            },
+            {
+              "food": "apple",
+              "grams": 150.0,
+              "gi": 36.0,
+              "carbs_g": 16.5,
+              "gl": 5.9,
+              "rating": "low",
+              "note": ""
+            }
+          ],
+          "total_gl": 11.7,
+          "total_carbs_g": 38.5,
+          "problems": [],
+          "rating": "medium"
+        }
+      },
+      "check_result": true,
+      "state_update": "Tool result recorded and added to the conversation.",
+      "continue_or_stop": "continue"
+    },
+    {
+      "step": 2,
+      "raw_reply": "{\"action\": \"done\", \"argument\": {\"status\": \"complete\", \"answer\": \"The meal has a glycemic load of 11.7, which is considered medium. All foods in the meal are rated low in glycemic load. No swap is needed.\", \"recommended_swap\": null}}",
+      "action": "done",
+      "argument": {
+        "status": "complete",
+        "answer": "The meal has a glycemic load of 11.7, which is considered medium. All foods in the meal are rated low in glycemic load. No swap is needed.",
+        "recommended_swap": null
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": "Accepted: meal GL came from calculate_gl and no untested swap is recommended.",
+      "check_result": true,
+      "state_update": "Python accepted evidence-based done.",
+      "continue_or_stop": "stop"
+    }
+  ],
+  "seconds": 16.1,
+  "version": "final",
+  "meal_id": "low_lentils",
+  "run_number": 1
+}

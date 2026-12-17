@@ -1,35 +1,32 @@
 """Tool: test_swap
 
 Argument: {"items": [...the meal...], "replace": "white bread", "with": "chapati"}
-Optional: "with_grams": a portion the user gave. Otherwise the table serving is used.
 
 Python recalculates the meal with one food replaced and compares totals.
+The new food gets a FAIR PORTION (see fair_portion in meal_math.py), so a
+swap cannot look better just because the new portion is smaller.
 A swap PASSES only if meal GL drops by at least SWAP_TARGET_PERCENT (20%).
 """
 
-from tools.argument_checks import is_number, validate_items, MAX_GRAMS
+from tools.argument_checks import validate_items
 from tools.food_table import (find_food, load_food_table, table_path_from,
                               tool_error_result, unknown_food_result)
-from tools.meal_math import calculate_meal, LOW_GL_MAX, SWAP_TARGET_PERCENT
+from tools.meal_math import calculate_meal, change_text, fair_portion, LOW_GL_MAX, SWAP_TARGET_PERCENT
 
 
 def validate(argument):
     if type(argument) != dict:
         return False, "Argument must be a dictionary."
     for key in argument:
-        if key not in ["items", "replace", "with", "with_grams"]:
-            return False, "Unexpected key: " + str(key)
+        if key not in ["items", "replace", "with"]:
+            return False, ("Unexpected key: " + str(key) + ". Use only items, replace and with. "
+                           "Python chooses the fair portion.")
     for key in ["items", "replace", "with"]:
         if key not in argument:
             return False, "Argument needs items, replace and with."
     for key in ["replace", "with"]:
         if type(argument[key]) != str or argument[key].strip() == "":
             return False, key + " must be a food name."
-    if "with_grams" in argument and argument["with_grams"] is not None:
-        if not is_number(argument["with_grams"]):
-            return False, "with_grams must be a number, or leave it out to use the table serving."
-        if argument["with_grams"] <= 0 or argument["with_grams"] > MAX_GRAMS:
-            return False, "with_grams must be more than 0 and at most " + str(MAX_GRAMS) + "."
     return validate_items(argument["items"])
 
 
@@ -68,12 +65,7 @@ def run(argument, context):
     for item in argument["items"]:
         item_food = find_food(item["food"], foods, aliases)
         if not replaced and old_food is not None and item_food["name"] == old_food["name"]:
-            if "with_grams" in argument and argument["with_grams"] is not None:
-                new_grams = float(argument["with_grams"])
-                grams_note = "Used the portion the user gave."
-            else:
-                new_grams = new_food["serving_g"]
-                grams_note = "Used the table serving size for " + new_food["name"] + "."
+            new_grams, grams_note = fair_portion(old_food, new_food, float(item["grams"]))
             new_items.append({"food": new_food["name"], "grams": new_grams})
             replaced = True
         else:
@@ -116,13 +108,12 @@ def run(argument, context):
         "new_item_is_low": new_item["gl"] <= LOW_GL_MAX,
     }
 
+    change = (new_food["name"] + " at " + str(new_grams) + " g: meal GL goes from "
+              + str(before["total_gl"]) + " to " + str(after["total_gl"]) + " ("
+              + change_text(reduction_percent) + ", target " + str(target) + "% lower).")
     if passed:
-        message = ("Swap PASSED: meal GL goes from " + str(before["total_gl"]) + " to "
-                   + str(after["total_gl"]) + " (" + str(reduction_percent)
-                   + "% lower, target " + str(target) + "%).")
+        message = "Swap PASSED. " + change
     else:
-        message = ("Swap did NOT reach the target: meal GL goes from " + str(before["total_gl"])
-                   + " to " + str(after["total_gl"]) + " (" + str(reduction_percent)
-                   + "% lower, target " + str(target) + "%). Try another alternative.")
+        message = "Swap did NOT reach the target. " + change + " Try another alternative."
 
     return {"ok": True, "message": message, "data": data}

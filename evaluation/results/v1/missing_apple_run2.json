@@ -1,0 +1,82 @@
+{
+  "goal": "Snack: 100 g pineapple and an apple.",
+  "model": "qwen3:8b",
+  "stop_reason": "success",
+  "final_answer": "The meal has a glycemic load of 11.1, which is considered medium. Both foods are rated low, so no swap is needed.",
+  "verified_summary": "Meal glycemic load (calculated by Python):\n  - pineapple, 100.0 g: carbs 12.0 g, GI 59.0, GL 7.1 (low)\n  - apple, 100.0 g: carbs 11.0 g, GI 36.0, GL 4.0 (low)\n  TOTAL GL: 11.1\nNote: an estimate from a small food table, not a prediction of blood sugar.",
+  "steps_used": 2,
+  "trace": [
+    {
+      "step": 1,
+      "raw_reply": "{\"action\": \"calculate_gl\", \"argument\": {\"items\": [{\"food\": \"pineapple\", \"grams\": 100}, {\"food\": \"apple\", \"grams\": 100}]}}",
+      "action": "calculate_gl",
+      "argument": {
+        "items": [
+          {
+            "food": "pineapple",
+            "grams": 100
+          },
+          {
+            "food": "apple",
+            "grams": 100
+          }
+        ]
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": {
+        "ok": true,
+        "message": "Meal glycemic load is 11.1.",
+        "data": {
+          "items": [
+            {
+              "food": "pineapple",
+              "grams": 100.0,
+              "gi": 59.0,
+              "carbs_g": 12.0,
+              "gl": 7.1,
+              "rating": "low",
+              "note": ""
+            },
+            {
+              "food": "apple",
+              "grams": 100.0,
+              "gi": 36.0,
+              "carbs_g": 11.0,
+              "gl": 4.0,
+              "rating": "low",
+              "note": ""
+            }
+          ],
+          "total_gl": 11.1,
+          "total_carbs_g": 23.0,
+          "problems": [],
+          "rating": "medium"
+        }
+      },
+      "check_result": true,
+      "state_update": "Tool result recorded and added to the conversation.",
+      "continue_or_stop": "continue"
+    },
+    {
+      "step": 2,
+      "raw_reply": "{\"action\": \"done\", \"argument\": {\"status\": \"complete\", \"answer\": \"The meal has a glycemic load of 11.1, which is considered medium. Both foods are rated low, so no swap is needed.\", \"recommended_swap\": null}}",
+      "action": "done",
+      "argument": {
+        "status": "complete",
+        "answer": "The meal has a glycemic load of 11.1, which is considered medium. Both foods are rated low, so no swap is needed.",
+        "recommended_swap": null
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": "Accepted: meal GL came from calculate_gl and no untested swap is recommended.",
+      "check_result": true,
+      "state_update": "Python accepted evidence-based done.",
+      "continue_or_stop": "stop"
+    }
+  ],
+  "seconds": 7.8,
+  "version": "v1",
+  "meal_id": "missing_apple",
+  "run_number": 2
+}

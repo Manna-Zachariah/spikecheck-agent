@@ -1,0 +1,208 @@
+{
+  "goal": "Dinner: 300 g boiled potato and 150 g chicken breast.",
+  "model": "perfect fake model",
+  "stop_reason": "success",
+  "final_answer": "The meal GL is 42.1. A better choice is sweet potato.",
+  "verified_summary": "Meal glycemic load (calculated by Python):\n  - boiled potato, 300.0 g: carbs 54.0 g, GI 78.0, GL 42.1 (high)\n  - chicken breast, 150.0 g: carbs 0.0 g, GI none, GL 0.0 (low)\n  TOTAL GL: 42.1\nSwap tested: boiled potato -> french fries (300.0 g): 42.1 -> 69.9, 66.0% HIGHER, did not pass\nSwap tested: boiled potato -> sweet potato (300.0 g): 42.1 -> 28.4, 32.5% lower, PASSED\nNote: an estimate from a small food table, not a prediction of blood sugar.",
+  "approval": "waiting",
+  "plan_saved": false,
+  "steps_used": 5,
+  "trace": [
+    {
+      "step": 1,
+      "raw_reply": "{\"action\": \"calculate_gl\", \"argument\": {\"items\": [{\"food\": \"boiled potato\", \"grams\": 300}, {\"food\": \"chicken breast\", \"grams\": 150}]}}",
+      "action": "calculate_gl",
+      "argument": {
+        "items": [
+          {
+            "food": "boiled potato",
+            "grams": 300
+          },
+          {
+            "food": "chicken breast",
+            "grams": 150
+          }
+        ]
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": {
+        "ok": true,
+        "message": "Meal glycemic load is 42.1.",
+        "data": {
+          "items": [
+            {
+              "food": "boiled potato",
+              "grams": 300.0,
+              "gi": 78.0,
+              "carbs_g": 54.0,
+              "gl": 42.1,
+              "rating": "high",
+              "note": ""
+            },
+            {
+              "food": "chicken breast",
+              "grams": 150.0,
+              "gi": null,
+              "carbs_g": 0.0,
+              "gl": 0.0,
+              "rating": "low",
+              "note": "No GI value: almost no carbohydrate, so GL is counted as 0."
+            }
+          ],
+          "total_gl": 42.1,
+          "total_carbs_g": 54.0,
+          "problems": [],
+          "rating": "high"
+        }
+      },
+      "check_result": true,
+      "state_update": "Tool result recorded and added to the conversation.",
+      "continue_or_stop": "continue"
+    },
+    {
+      "step": 2,
+      "raw_reply": "{\"action\": \"find_alternatives\", \"argument\": {\"food\": \"boiled potato\"}}",
+      "action": "find_alternatives",
+      "argument": {
+        "food": "boiled potato"
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": {
+        "ok": true,
+        "message": "Found 2 lower-GI alternatives, closest first.",
+        "data": {
+          "food": "boiled potato",
+          "category": "starchy_vegetable",
+          "alternatives": [
+            {
+              "food": "french fries",
+              "gi": 63.0,
+              "carbs_per_100g": 37.0,
+              "serving_g": 120.0
+            },
+            {
+              "food": "sweet potato",
+              "gi": 63.0,
+              "carbs_per_100g": 15.0,
+              "serving_g": 150.0
+            }
+          ]
+        }
+      },
+      "check_result": true,
+      "state_update": "Tool result recorded and added to the conversation.",
+      "continue_or_stop": "continue"
+    },
+    {
+      "step": 3,
+      "raw_reply": "{\"action\": \"test_swap\", \"argument\": {\"items\": [{\"food\": \"boiled potato\", \"grams\": 300}, {\"food\": \"chicken breast\", \"grams\": 150}], \"replace\": \"boiled potato\", \"with\": \"french fries\"}}",
+      "action": "test_swap",
+      "argument": {
+        "items": [
+          {
+            "food": "boiled potato",
+            "grams": 300
+          },
+          {
+            "food": "chicken breast",
+            "grams": 150
+          }
+        ],
+        "replace": "boiled potato",
+        "with": "french fries"
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": {
+        "ok": true,
+        "message": "Swap did NOT reach the target. french fries at 300.0 g: meal GL goes from 42.1 to 69.9 (66.0% HIGHER, target 20% lower). Try another alternative.",
+        "data": {
+          "replace": "boiled potato",
+          "with": "french fries",
+          "with_grams": 300.0,
+          "grams_note": "Same weight as the original food.",
+          "before_total_gl": 42.1,
+          "after_total_gl": 69.9,
+          "reduction": -27.8,
+          "reduction_percent": -66.0,
+          "target_percent": 20,
+          "passed": false,
+          "new_item_gl": 69.9,
+          "new_item_rating": "high",
+          "new_item_is_low": false
+        }
+      },
+      "check_result": true,
+      "state_update": "Tool result recorded and added to the conversation.",
+      "continue_or_stop": "continue"
+    },
+    {
+      "step": 4,
+      "raw_reply": "{\"action\": \"test_swap\", \"argument\": {\"items\": [{\"food\": \"boiled potato\", \"grams\": 300}, {\"food\": \"chicken breast\", \"grams\": 150}], \"replace\": \"boiled potato\", \"with\": \"sweet potato\"}}",
+      "action": "test_swap",
+      "argument": {
+        "items": [
+          {
+            "food": "boiled potato",
+            "grams": 300
+          },
+          {
+            "food": "chicken breast",
+            "grams": 150
+          }
+        ],
+        "replace": "boiled potato",
+        "with": "sweet potato"
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": {
+        "ok": true,
+        "message": "Swap PASSED. sweet potato at 300.0 g: meal GL goes from 42.1 to 28.4 (32.5% lower, target 20% lower).",
+        "data": {
+          "replace": "boiled potato",
+          "with": "sweet potato",
+          "with_grams": 300.0,
+          "grams_note": "Same weight as the original food.",
+          "before_total_gl": 42.1,
+          "after_total_gl": 28.4,
+          "reduction": 13.7,
+          "reduction_percent": 32.5,
+          "target_percent": 20,
+          "passed": true,
+          "new_item_gl": 28.4,
+          "new_item_rating": "high",
+          "new_item_is_low": false
+        }
+      },
+      "check_result": true,
+      "state_update": "Tool result recorded and added to the conversation.",
+      "continue_or_stop": "continue"
+    },
+    {
+      "step": 5,
+      "raw_reply": "{\"action\": \"done\", \"argument\": {\"status\": \"complete\", \"answer\": \"The meal GL is 42.1. A better choice is sweet potato.\", \"recommended_swap\": {\"replace\": \"boiled potato\", \"with\": \"sweet potato\"}}}",
+      "action": "done",
+      "argument": {
+        "status": "complete",
+        "answer": "The meal GL is 42.1. A better choice is sweet potato.",
+        "recommended_swap": {
+          "replace": "boiled potato",
+          "with": "sweet potato"
+        }
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": "Accepted: meal GL came from calculate_gl and the recommended swap passed test_swap (32.5% lower).",
+      "check_result": true,
+      "state_update": "Python accepted evidence-based done.",
+      "continue_or_stop": "stop"
+    }
+  ],
+  "seconds": 0.0,
+  "version": "final",
+  "meal_id": "large_potato",
+  "run_number": 1
+}

@@ -1,0 +1,30 @@
+name: Offline tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Install packages
+        run: python3 -m pip install -r requirements.txt
+      - name: Unit tests
+        run: python3 tests.py
+      - name: Grader tests
+        run: python3 evaluation/test_graders.py
+      - name: LangGraph behaves like the plain loop
+        run: python3 evaluation/compare_loops.py | grep "40 of 40"
+      - name: Perfect model still scores 20/20 on the main meals
+        run: |
+          python3 evaluation/run_eval.py final --perfect
+          python3 evaluation/summary.py final_perfect | grep "unsupported claims: *20/20"
+      - name: Perfect model still scores 8/8 on the fresh meals
+        run: |
+          python3 evaluation/run_eval.py final --fresh --perfect
+          python3 evaluation/summary.py final_fresh_perfect | grep "unsupported claims: *8/8"

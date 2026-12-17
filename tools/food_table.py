@@ -46,6 +46,7 @@ def load_food_table(path):
                     "carbs_per_100g": float(row["carbs_per_100g"]),
                     "serving_g": float(row["serving_g"]),
                     "note": row["note"].strip(),
+                    "is_dry": row["note"].strip() == "dry",
                 }
                 foods[name] = food
 

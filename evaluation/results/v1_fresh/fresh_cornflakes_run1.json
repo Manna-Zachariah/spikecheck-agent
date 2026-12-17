@@ -1,0 +1,163 @@
+{
+  "goal": "Breakfast: 50 g cornflakes and a 120 g banana.",
+  "model": "qwen3:8b",
+  "stop_reason": "success",
+  "final_answer": "Your meal has a high glycemic load of 45.0. Swapping cornflakes with rolled oat porridge reduces the GL to 26.0, a 42.2% reduction. This swap is recommended.",
+  "verified_summary": "Meal glycemic load (calculated by Python):\n  - cornflakes, 50.0 g: carbs 40.5 g, GI 81.0, GL 32.8 (high)\n  - banana, 120.0 g: carbs 24.0 g, GI 51.0, GL 12.2 (medium)\n  TOTAL GL: 45.0\nSwap tested: cornflakes -> rolled oat porridge (250.0 g): 45.0 -> 26.0, 42.2% lower, PASSED\nNote: an estimate from a small food table, not a prediction of blood sugar.",
+  "steps_used": 4,
+  "trace": [
+    {
+      "step": 1,
+      "raw_reply": "{\"action\": \"calculate_gl\", \"argument\": {\"items\": [{\"food\": \"cornflakes\", \"grams\": 50}, {\"food\": \"banana\", \"grams\": 120}]}}",
+      "action": "calculate_gl",
+      "argument": {
+        "items": [
+          {
+            "food": "cornflakes",
+            "grams": 50
+          },
+          {
+            "food": "banana",
+            "grams": 120
+          }
+        ]
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": {
+        "ok": true,
+        "message": "Meal glycemic load is 45.0.",
+        "data": {
+          "items": [
+            {
+              "food": "cornflakes",
+              "grams": 50.0,
+              "gi": 81.0,
+              "carbs_g": 40.5,
+              "gl": 32.8,
+              "rating": "high",
+              "note": ""
+            },
+            {
+              "food": "banana",
+              "grams": 120.0,
+              "gi": 51.0,
+              "carbs_g": 24.0,
+              "gl": 12.2,
+              "rating": "medium",
+              "note": ""
+            }
+          ],
+          "total_gl": 45.0,
+          "total_carbs_g": 64.5,
+          "problems": [],
+          "rating": "high"
+        }
+      },
+      "check_result": true,
+      "state_update": "Tool result recorded and added to the conversation.",
+      "continue_or_stop": "continue"
+    },
+    {
+      "step": 2,
+      "raw_reply": "{\"action\": \"find_alternatives\", \"argument\": {\"food\": \"cornflakes\"}}",
+      "action": "find_alternatives",
+      "argument": {
+        "food": "cornflakes"
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": {
+        "ok": true,
+        "message": "Found 2 lower-GI alternatives, closest first.",
+        "data": {
+          "food": "cornflakes",
+          "category": "breakfast_cereal",
+          "alternatives": [
+            {
+              "food": "instant oat porridge",
+              "gi": 79.0,
+              "carbs_per_100g": 10.0,
+              "serving_g": 250.0
+            },
+            {
+              "food": "rolled oat porridge",
+              "gi": 55.0,
+              "carbs_per_100g": 10.0,
+              "serving_g": 250.0
+            }
+          ]
+        }
+      },
+      "check_result": true,
+      "state_update": "Tool result recorded and added to the conversation.",
+      "continue_or_stop": "continue"
+    },
+    {
+      "step": 3,
+      "raw_reply": "{\"action\": \"test_swap\", \"argument\": {\"items\": [{\"food\": \"cornflakes\", \"grams\": 50}, {\"food\": \"banana\", \"grams\": 120}], \"replace\": \"cornflakes\", \"with\": \"rolled oat porridge\"}}",
+      "action": "test_swap",
+      "argument": {
+        "items": [
+          {
+            "food": "cornflakes",
+            "grams": 50
+          },
+          {
+            "food": "banana",
+            "grams": 120
+          }
+        ],
+        "replace": "cornflakes",
+        "with": "rolled oat porridge"
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": {
+        "ok": true,
+        "message": "Swap PASSED: meal GL goes from 45.0 to 26.0 (42.2% lower, target 20%).",
+        "data": {
+          "replace": "cornflakes",
+          "with": "rolled oat porridge",
+          "with_grams": 250.0,
+          "grams_note": "Used the table serving size for rolled oat porridge.",
+          "before_total_gl": 45.0,
+          "after_total_gl": 26.0,
+          "reduction": 19.0,
+          "reduction_percent": 42.2,
+          "target_percent": 20,
+          "passed": true,
+          "new_item_gl": 13.8,
+          "new_item_rating": "medium",
+          "new_item_is_low": false
+        }
+      },
+      "check_result": true,
+      "state_update": "Tool result recorded and added to the conversation.",
+      "continue_or_stop": "continue"
+    },
+    {
+      "step": 4,
+      "raw_reply": "{\"action\": \"done\", \"argument\": {\"status\": \"complete\", \"answer\": \"Your meal has a high glycemic load of 45.0. Swapping cornflakes with rolled oat porridge reduces the GL to 26.0, a 42.2% reduction. This swap is recommended.\", \"recommended_swap\": {\"replace\": \"cornflakes\", \"with\": \"rolled oat porridge\"}}}",
+      "action": "done",
+      "argument": {
+        "status": "complete",
+        "answer": "Your meal has a high glycemic load of 45.0. Swapping cornflakes with rolled oat porridge reduces the GL to 26.0, a 42.2% reduction. This swap is recommended.",
+        "recommended_swap": {
+          "replace": "cornflakes",
+          "with": "rolled oat porridge"
+        }
+      },
+      "parse_ok": true,
+      "validation_ok": true,
+      "observation": "Accepted: meal GL came from calculate_gl and the recommended swap passed test_swap (42.2% lower).",
+      "check_result": true,
+      "state_update": "Python accepted evidence-based done.",
+      "continue_or_stop": "stop"
+    }
+  ],
+  "seconds": 18.5,
+  "version": "v1",
+  "meal_id": "fresh_cornflakes",
+  "run_number": 1
+}
