@@ -208,6 +208,7 @@ evaluation/
 ```
 
 ## Limitations
+- The order in which foods are eaten is not considered. GL describes the foods, not a person's response.
 - The table has only 33 foods, and carbohydrate values are approximate.
 - The word lists for medical questions and health claims cannot catch every wording.
 - The graders check facts, not whether an answer is helpful.
