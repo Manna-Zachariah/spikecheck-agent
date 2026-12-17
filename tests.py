@@ -8,8 +8,9 @@ GL = GI x carbs / 100, carbs = carbs_per_100g x grams / 100.
 """
 import tempfile
 from pathlib import Path
-
+from types import SimpleNamespace
 import mock_model
+from agent import qwen_model
 from agent.checks import check_goal, check_scope, parse_model_reply, validate_proposal
 from agent.prompt import DEMO_GOALS
 from agent.state import new_state, update_state
@@ -365,6 +366,38 @@ def test_unsupported_claims_are_rejected():
         assert accepted is False
         assert "no tool supports" in note
 
+def test_runaway_reply_is_stopped():
+    # In a real run Qwen repeated itself until Ollama stopped it with an error.
+    def fake_post(*args, **kwargs):
+        return SimpleNamespace(status_code=500,
+                               text='{"error":"prediction aborted, token repeat limit reached"}')
+
+    real_post = qwen_model.requests.post
+    qwen_model.requests.post = fake_post
+    try:
+        assert qwen_model.call_model([]) == qwen_model.TOO_LONG_REPLY
+    finally:
+        qwen_model.requests.post = real_post
+
+
+def test_agent_recovers_from_a_runaway_reply():
+    good_model = mock_model.make_mock_model("rice")
+    calls = []
+
+    def model_with_one_runaway(messages):
+        calls.append(1)
+        if len(calls) == 3:
+            return qwen_model.TOO_LONG_REPLY
+        kept = []
+        for message in messages:
+            if message["content"] != qwen_model.TOO_LONG_REPLY:
+                kept.append(message)
+        return good_model(kept)
+
+    result = run_agent(DEMO_GOALS["rice"], CONTEXT, model_with_one_runaway, None)
+    assert result["trace"][2]["parse_ok"] is False
+    assert result["stop_reason"] == "success"
+
 # --- Part 6. Human approval before saving (LangGraph) -----------------------
 
 def run_with_approval(demo_name, approval_function):
@@ -473,6 +506,8 @@ if __name__ == "__main__":
     run_test("messy model mistakes are all caught", test_messy_model_mistakes_are_all_caught)
     run_test("model that never finishes hits the budget", test_model_that_never_finishes_hits_the_budget)
     run_test("unsupported claims are rejected", test_unsupported_claims_are_rejected)
+    run_test("runaway reply is stopped", test_runaway_reply_is_stopped)
+    run_test("agent recovers from a runaway reply", test_agent_recovers_from_a_runaway_reply)
     run_test("approved plan is saved", test_approved_plan_is_saved)
     run_test("rejected plan is not saved", test_rejected_plan_is_not_saved)
     run_test("unclear answer is not approval", test_unclear_answer_is_not_approval)
