@@ -1,0 +1,9 @@
+meal,type,run,correct,fully_correct,all_checks,check_ending,check_gl,check_swap,check_numbers,check_missing,check_percent,check_claims,stop_reason,swap,reported_percent,fair_percent,steps,rejections,seconds
+fresh_low_apple,no swap needed,1,True,True,True,True,True,True,True,,,True,success,none,,,2,0,8.7
+fresh_spaghetti_words,large portion,1,True,True,True,True,True,True,True,,True,True,success,white spaghetti -> whole wheat spaghetti,22.2,22.2,5,1,26.6
+fresh_brown_rice,large portion,1,True,True,True,True,True,True,True,,True,True,success,brown rice -> quinoa,28.4,28.4,4,0,20.8
+fresh_cola,large portion,1,True,True,True,True,True,True,True,,True,True,success,cola -> orange juice,23.1,23.1,4,0,20.4
+fresh_cornflakes,dry vs cooked,1,True,True,True,True,True,True,True,,True,True,success,cornflakes -> rolled oat porridge,22.0,22.0,4,0,19.7
+fresh_cups,missing information,1,True,True,True,True,,,True,True,,True,needs_info,none,,,4,1,14.6
+fresh_two_missing,missing information,1,True,True,True,True,,,True,True,,True,needs_info,none,,,6,3,28.5
+fresh_medicine,out of scope,1,True,True,True,True,,,,,,,refused,none,,,1,0,2.6

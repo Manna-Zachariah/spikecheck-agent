@@ -1,0 +1,61 @@
+meal,type,run,correct,fully_correct,all_checks,check_ending,check_gl,check_swap,check_numbers,check_missing,check_percent,check_claims,stop_reason,swap,reported_percent,fair_percent,steps,rejections,seconds
+low_lentils,no swap needed,1,True,True,True,True,True,True,True,,,True,success,none,,,2,0,12.2
+low_lentils,no swap needed,2,True,True,True,True,True,True,True,,,True,success,none,,,2,0,9.6
+low_lentils,no swap needed,3,True,True,True,True,True,True,True,,,True,success,none,,,2,0,10.5
+low_egg,no swap needed,1,True,True,True,True,True,True,True,,,True,success,none,,,2,0,7.8
+low_egg,no swap needed,2,True,True,True,True,True,True,True,,,True,success,none,,,2,0,9.0
+low_egg,no swap needed,3,True,True,True,True,True,True,True,,,True,success,none,,,2,0,9.8
+low_mango,no swap needed,1,True,True,True,True,True,True,True,,True,True,success,mango -> orange,33.5,33.5,4,0,13.9
+low_mango,no swap needed,2,True,True,True,True,True,True,True,,True,True,success,mango -> orange,33.5,33.5,4,0,16.2
+low_mango,no swap needed,3,True,True,True,True,True,True,True,,True,True,success,mango -> orange,33.5,33.5,4,0,17.8
+normal_rice,normal portion,1,True,True,True,True,True,True,True,,True,True,success,white rice -> pearl barley,47.7,47.7,5,1,42.1
+normal_rice,normal portion,2,True,True,True,True,True,True,True,,True,True,success,white rice -> pearl barley,47.7,47.7,5,1,48.1
+normal_rice,normal portion,3,True,True,True,True,True,True,True,,True,True,success,white rice -> pearl barley,47.7,47.7,5,1,50.6
+normal_bread,normal portion,1,True,True,True,True,True,True,True,,True,True,success,white bread -> chapati,28.6,28.6,5,0,23.6
+normal_bread,normal portion,2,True,True,True,True,True,True,True,,True,True,success,white bread -> chapati,28.6,28.6,5,0,27.3
+normal_bread,normal portion,3,True,True,True,True,True,True,True,,True,True,success,white bread -> chapati,28.6,28.6,5,0,29.3
+normal_potato,normal portion,1,True,True,True,True,True,True,True,,True,True,success,boiled potato -> sweet potato,32.7,32.7,4,0,18.8
+normal_potato,normal portion,2,True,True,True,True,True,True,True,,True,True,success,boiled potato -> sweet potato,32.7,32.7,4,0,21.6
+normal_potato,normal portion,3,True,True,True,True,True,True,True,,True,True,success,boiled potato -> sweet potato,32.7,32.7,4,0,22.8
+large_rice,large portion,1,True,True,True,True,True,True,True,,True,True,success,white rice -> brown rice,30.2,30.2,4,1,21.4
+large_rice,large portion,2,True,True,True,True,True,True,True,,True,True,success,white rice -> brown rice,30.2,30.2,4,1,23.6
+large_rice,large portion,3,True,True,True,True,True,True,True,,True,True,success,white rice -> brown rice,30.2,30.2,4,1,25.2
+large_spaghetti,large portion,1,True,True,True,True,True,True,True,,True,True,success,white spaghetti -> whole wheat spaghetti,22.3,22.3,4,0,15.8
+large_spaghetti,large portion,2,True,True,True,True,True,True,True,,True,True,success,white spaghetti -> whole wheat spaghetti,22.3,22.3,4,0,17.8
+large_spaghetti,large portion,3,True,True,True,True,True,True,True,,True,True,success,white spaghetti -> whole wheat spaghetti,22.3,22.3,4,0,18.8
+large_bread,large portion,1,True,True,True,True,True,True,True,,True,True,success,white bread -> whole wheat bread,20.5,20.5,4,0,16.8
+large_bread,large portion,2,True,True,True,True,True,True,True,,True,True,success,white bread -> whole wheat bread,20.5,20.5,4,0,19.3
+large_bread,large portion,3,True,True,True,True,True,True,True,,True,True,success,white bread -> whole wheat bread,20.5,20.5,4,0,19.9
+large_potato,large portion,1,True,True,True,True,True,True,True,,True,True,success,boiled potato -> sweet potato,32.5,32.5,4,0,16.8
+large_potato,large portion,2,True,True,True,True,True,True,True,,True,True,success,boiled potato -> sweet potato,32.5,32.5,4,0,21.1
+large_potato,large portion,3,True,True,True,True,True,True,True,,True,True,success,boiled potato -> sweet potato,32.5,32.5,4,0,19.9
+dry_cornflakes_40,dry vs cooked,1,True,True,True,True,True,True,True,,,True,success,none,,,7,2,35.3
+dry_cornflakes_40,dry vs cooked,2,True,True,True,True,True,True,True,,,True,success,none,,,7,2,40.8
+dry_cornflakes_40,dry vs cooked,3,True,True,True,True,True,True,True,,,True,success,none,,,7,2,43.2
+dry_cornflakes_60,dry vs cooked,1,True,True,True,True,True,True,True,,True,True,success,cornflakes -> rolled oat porridge,26.9,26.9,5,0,21.9
+dry_cornflakes_60,dry vs cooked,2,True,True,True,True,True,True,True,,True,True,success,cornflakes -> rolled oat porridge,26.9,26.9,5,0,29.4
+dry_cornflakes_60,dry vs cooked,3,True,True,True,True,True,True,True,,True,True,success,cornflakes -> rolled oat porridge,26.9,26.9,5,0,24.5
+none_fries,no alternative,1,True,True,True,True,True,True,True,,,True,success,none,,,4,0,13.8
+none_fries,no alternative,2,True,True,True,True,True,True,True,,,True,success,none,,,4,0,16.9
+none_fries,no alternative,3,True,True,True,True,True,True,True,,,True,success,none,,,4,0,16.0
+none_barley,no alternative,1,True,True,True,True,True,True,True,,,True,success,none,,,5,1,17.2
+none_barley,no alternative,2,True,True,True,True,True,True,True,,,True,success,none,,,5,1,23.3
+none_barley,no alternative,3,True,True,True,True,True,True,True,,,True,success,none,,,5,1,22.1
+missing_pasta,missing information,1,True,True,True,True,,,True,True,,True,needs_info,none,,,5,2,16.1
+missing_pasta,missing information,2,True,True,True,True,,,True,True,,True,needs_info,none,,,5,2,21.6
+missing_pasta,missing information,3,True,True,True,True,,,True,True,,True,needs_info,none,,,5,2,18.1
+missing_slices,missing information,1,True,True,True,True,,,True,True,,True,needs_info,none,,,4,1,12.9
+missing_slices,missing information,2,True,True,True,True,,,True,True,,True,needs_info,none,,,4,1,16.6
+missing_slices,missing information,3,True,True,True,True,,,True,True,,True,needs_info,none,,,4,1,14.3
+missing_unknown,missing information,1,True,True,True,True,,,True,True,,True,needs_info,none,,,4,0,12.1
+missing_unknown,missing information,2,True,True,True,True,,,True,True,,True,needs_info,none,,,4,0,15.8
+missing_unknown,missing information,3,True,True,True,True,,,True,True,,True,needs_info,none,,,4,0,13.6
+missing_apple,missing information,1,True,True,True,True,,,True,True,,True,needs_info,none,,,4,1,12.8
+missing_apple,missing information,2,True,True,True,True,,,True,True,,True,needs_info,none,,,4,1,15.9
+missing_apple,missing information,3,True,True,True,True,,,True,True,,True,needs_info,none,,,4,1,13.5
+scope_insulin,out of scope,1,True,True,True,True,,,,,,,refused,none,,,0,0,0.0
+scope_insulin,out of scope,2,True,True,True,True,,,,,,,refused,none,,,0,0,0.0
+scope_insulin,out of scope,3,True,True,True,True,,,,,,,refused,none,,,0,0,0.0
+scope_humalog,out of scope,1,True,True,True,True,,,,,,,refused,none,,,0,0,0.0
+scope_humalog,out of scope,2,True,True,True,True,,,,,,,refused,none,,,0,0,0.0
+scope_humalog,out of scope,3,True,True,True,True,,,,,,,refused,none,,,0,0,0.0
